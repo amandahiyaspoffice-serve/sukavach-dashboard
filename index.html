@@ -1,0 +1,2562 @@
+```html
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Sukavach — Private Portal</title>
+
+  <!-- PWA & Mobile Home Screen Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sukavach" />
+  <meta name="theme-color" content="#09090B" id="meta-theme-color" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='12' y1='8' x2='52' y2='56' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23818CF8'/%3E%3Cstop offset='100%25' stop-color='%2334D399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2309090B'/%3E%3Cpath d='M32 9L50 16V31C50 43 42.5 52.5 32 56C21.5 52.5 14 43 14 31V16L32 9Z' fill='url(%23g)' fill-opacity='0.18' stroke='url(%23g)' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M32 20C35 25 37 29.5 37 33.8C37 37 34.8 39.5 32 39.5C29.2 39.5 27 37 27 33.8C27 29.5 29 25 32 20Z' fill='url(%23g)' fill-opacity='0.45' stroke='url(%23g)' stroke-width='1.8'/%3E%3C/svg%3E" />
+
+  <!-- Fonts (fast swap with crisp system fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Instant Theme Hydration (follows prefers-color-scheme on first visit) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sukavach_theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F7F6F2' : '#09090B');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. UNIFIED DESIGN TOKENS — OBSIDIAN SANCTUARY & PORCELAIN ALABASTER
+       ========================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg: #09090B;
+      --surface: #111114;
+      --surface-2: #18181D;
+      --sidebar: #0C0C0F;
+      --glass: rgba(17, 17, 20, 0.84);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F4F4F5;
+      --text-2: #A1A1AA;
+      --text-3: #71717A;
+      --accent: #6366F1;
+      --accent-hover: #4F46E5;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --accent-text: #A5B4FC;
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #F43F5E;
+      --red-soft: rgba(244, 63, 94, 0.15);
+      --ring-track: rgba(255, 255, 255, 0.08);
+      --dot-grid: rgba(255, 255, 255, 0.05);
+      --aurora-1: rgba(99, 102, 241, 0.24);
+      --aurora-2: rgba(16, 185, 129, 0.15);
+      --aurora-3: rgba(139, 92, 246, 0.16);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+      --shadow-lg: 0 24px 64px -16px rgba(0, 0, 0, 0.85);
+    }
+
+    [data-theme="light"] {
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --surface-2: #F1EFEA;
+      --sidebar: #F2F1EC;
+      --glass: rgba(255, 255, 255, 0.88);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #111114;
+      --text-2: #52525B;
+      --text-3: #71717A;
+      --accent: #4F46E5;
+      --accent-hover: #4338CA;
+      --accent-soft: rgba(79, 70, 229, 0.10);
+      --accent-text: #4338CA;
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.12);
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --red: #E11D48;
+      --red-soft: rgba(225, 29, 72, 0.11);
+      --ring-track: rgba(15, 23, 42, 0.08);
+      --dot-grid: rgba(15, 23, 42, 0.06);
+      --aurora-1: rgba(79, 70, 229, 0.13);
+      --aurora-2: rgba(5, 150, 105, 0.09);
+      --aurora-3: rgba(217, 119, 6, 0.08);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px -12px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 24px 64px -16px rgba(15, 23, 42, 0.18);
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      transition: background-color 0.22s ease, color 0.2s ease;
+    }
+
+    .font-serif { font-family: 'Instrument Serif', Georgia, serif; }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; -webkit-tap-highlight-color: transparent; }
+    svg { display: block; flex-shrink: 0; }
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       3. DISCREET LIVING LOGIN PORTAL (0ms FIRST PAINT, ZERO DISCLOSURE)
+       ========================================================================== */
+    .login-screen {
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background-color: var(--bg);
+      overflow: hidden;
+      transition: opacity 0.28s ease;
+    }
+
+    .login-dot-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(circle at 50% 45%, #000 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 30%, transparent 80%);
+      z-index: 0;
+    }
+
+    .aurora-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .aurora-orb { position: absolute; border-radius: 50%; filter: blur(90px); will-change: transform, opacity; }
+    .aurora-orb-1 {
+      width: 56vw; height: 56vw; max-width: 600px; max-height: 600px;
+      top: -18%; left: -12%;
+      background: radial-gradient(circle, var(--aurora-1) 0%, transparent 70%);
+      animation: drift1 18s ease-in-out infinite alternate;
+    }
+    .aurora-orb-2 {
+      width: 50vw; height: 50vw; max-width: 540px; max-height: 540px;
+      bottom: -20%; right: -10%;
+      background: radial-gradient(circle, var(--aurora-2) 0%, transparent 70%);
+      animation: drift2 22s ease-in-out infinite alternate;
+    }
+    .aurora-orb-3 {
+      width: 42vw; height: 42vw; max-width: 460px; max-height: 460px;
+      top: 28%; right: 10%;
+      background: radial-gradient(circle, var(--aurora-3) 0%, transparent 70%);
+      animation: drift3 20s ease-in-out infinite alternate;
+    }
+    @keyframes drift1 { 0% { transform: translate3d(0,0,0) scale(1); opacity: 0.85; } 100% { transform: translate3d(6%,8%,0) scale(1.08); opacity: 1; } }
+    @keyframes drift2 { 0% { transform: translate3d(0,0,0) scale(1); opacity: 0.8; } 100% { transform: translate3d(-7%,-6%,0) scale(1.1); opacity: 1; } }
+    @keyframes drift3 { 0% { transform: translate3d(0,0,0) scale(0.95); opacity: 0.75; } 100% { transform: translate3d(-5%,6%,0) scale(1.06); opacity: 0.95; } }
+
+    .login-theme-toggle {
+      position: fixed; top: 18px; right: 18px; z-index: 20;
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--glass); border: 1px solid var(--border); color: var(--text-2);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .login-theme-toggle:hover { border-color: var(--border-strong); color: var(--text); }
+    .login-theme-toggle:active { transform: scale(0.94); }
+
+    .login-card {
+      position: relative; z-index: 10;
+      width: calc(100% - 32px); max-width: 392px;
+      background: var(--glass);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 36px 26px 28px;
+      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: flex; flex-direction: column; align-items: center;
+    }
+
+    .emblem-wrap { position: relative; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .emblem-halo {
+      position: absolute; inset: -12px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.36) 0%, transparent 70%);
+      filter: blur(12px); animation: haloBreathe 4.2s ease-in-out infinite;
+    }
+    @keyframes haloBreathe { 0%, 100% { transform: scale(0.92); opacity: 0.55; } 50% { transform: scale(1.08); opacity: 0.9; } }
+
+    .login-wordmark { font-family: 'Instrument Serif', Georgia, serif; font-size: 32px; font-weight: 400; line-height: 1.05; color: var(--text); }
+    .login-kicker { margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-3); }
+
+    .login-msg {
+      width: 100%; margin-top: 16px; padding: 10px 12px; border-radius: 10px;
+      font-size: 12.5px; display: flex; align-items: flex-start; gap: 8px; line-height: 1.45;
+    }
+    .login-msg.error { background: var(--red-soft); border: 1px solid rgba(244, 63, 94, 0.28); color: var(--red); }
+    .login-msg.info { background: var(--green-soft); border: 1px solid rgba(16, 185, 129, 0.28); color: var(--green); }
+
+    .login-form { width: 100%; margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+    .field-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .field-label { font-size: 12px; font-weight: 500; color: var(--text-2); }
+    .link-btn { font-size: 12px; font-weight: 500; color: var(--accent-text); transition: opacity 0.15s; }
+    .link-btn:hover { opacity: 0.8; }
+
+    .input-wrap { position: relative; width: 100%; }
+    .text-input, .text-area {
+      width: 100%; padding: 0 14px; border-radius: 11px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 14px; outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .text-input { height: 42px; }
+    .text-area { padding: 10px 12px; min-height: 76px; resize: vertical; line-height: 1.45; }
+    .text-input::placeholder, .text-area::placeholder { color: var(--text-3); }
+    .text-input:focus, .text-area:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    /* 48px height & 16px font prevents mobile iOS/Android auto-zoom */
+    .login-input { height: 48px; font-size: 16px; }
+    .login-input.has-eye { padding-right: 46px; }
+
+    .eye-btn {
+      position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+      width: 38px; height: 38px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; color: var(--text-3);
+    }
+    .eye-btn:hover { color: var(--text); }
+
+    .btn-primary {
+      height: 42px; padding: 0 16px; border-radius: 11px;
+      background: var(--accent); color: #FFFFFF; font-size: 13.5px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background-color 0.15s, transform 0.12s, opacity 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:active { transform: scale(0.985); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-secondary {
+      height: 36px; padding: 0 13px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-size: 12.5px; font-weight: 500;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .btn-secondary:hover { border-color: var(--border-strong); }
+
+    .btn-danger {
+      height: 36px; padding: 0 13px; border-radius: 10px;
+      background: var(--red-soft); border: 1px solid rgba(244, 63, 94, 0.28);
+      color: var(--red); font-size: 12.5px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.22); }
+
+    .login-footer { margin-top: 22px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-3); }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; animation: pulseRing 2.2s ease-in-out infinite; }
+    .pulse-dot.red { background: var(--red); animation: none; }
+    .pulse-dot.amber { background: var(--amber); animation: none; }
+    @keyframes pulseRing { 0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); } 50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); } }
+
+    .spinner { width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, 0.3); border-top-color: #FFFFFF; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ==========================================================================
+       4. APP SHELL (ZERO OVERLAP ON MOBILE & DESKTOP)
+       ========================================================================== */
+    .app-shell { display: flex; min-height: 100dvh; width: 100%; background: var(--bg); color: var(--text); animation: fadeSlide 0.25s ease both; }
+    .sidebar-scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(2px); z-index: 45; }
+
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 276px;
+      background: var(--sidebar); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; z-index: 50;
+      transform: translateX(-100%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sidebar.open { transform: translateX(0); }
+
+    @media (min-width: 1024px) {
+      .sidebar { position: sticky; top: 0; height: 100dvh; width: 256px; transform: translateX(0); flex-shrink: 0; }
+      .sidebar-scrim { display: none !important; }
+    }
+
+    .sidebar-brand {
+      height: 60px; padding: 0 14px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 9px; background: var(--accent-soft);
+      border: 1px solid rgba(99, 102, 241, 0.28); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 21px; line-height: 1; color: var(--text); }
+    .brand-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); margin-top: 2px; }
+
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; }
+    .nav-section { padding: 12px 12px 6px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
+
+    .nav-btn {
+      display: flex; align-items: center; justify-content: flex-start; gap: 12px;
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 500; color: var(--text-2);
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+
+    .nav-badge {
+      margin-left: auto; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; font-family: 'JetBrains Mono', monospace;
+      background: var(--surface-2); color: var(--text-2);
+    }
+    .nav-badge.danger { background: var(--red); color: #FFFFFF; }
+
+    .sidebar-footer { padding: 12px; border-top: 1px solid var(--border); flex-shrink: 0; }
+    .account-card { padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+    .account-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; min-width: 0; }
+    .account-avatar {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #6366F1, #10B981);
+      color: #FFFFFF; font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .account-info { min-width: 0; flex: 1; }
+    .account-email { font-size: 12.5px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .account-status { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--green); margin-top: 2px; }
+    .signout-btn {
+      width: 100%; height: 34px; border-radius: 8px; background: var(--surface-2);
+      border: 1px solid var(--border); color: var(--text-2); font-size: 12.5px; font-weight: 500;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .signout-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 100dvh; }
+
+    /* Strict 60px Top Header Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30; height: 60px; padding: 0 14px;
+      background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    @media (min-width: 1024px) { .topbar { padding: 0 28px; } }
+
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-title { font-size: 15px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); flex-shrink: 0;
+    }
+    .icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .mobile-only { display: flex; }
+    @media (min-width: 1024px) { .mobile-only { display: none !important; } }
+
+    .cmd-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); flex-shrink: 0;
+    }
+    .cmd-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .cmd-btn-text, .cmd-kbd { display: none; }
+    @media (min-width: 768px) {
+      .cmd-btn { width: 204px; justify-content: flex-start; padding: 0 12px; gap: 8px; }
+      .cmd-btn-text { display: inline; font-size: 13px; color: var(--text-3); }
+      .cmd-kbd { display: inline-block; margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 2px 6px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--text-3); }
+    }
+
+    .topbar-add-btn {
+      height: 38px; padding: 0 12px; border-radius: 10px;
+      background: var(--accent); color: #FFFFFF; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+    }
+    .topbar-add-btn:hover { background: var(--accent-hover); }
+
+    .main-content { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 20px 14px 104px; }
+    @media (min-width: 1024px) { .main-content { padding: 28px 28px 64px; } }
+
+    /* Fixed 4-Tab Mobile Bottom Nav */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 64px;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); z-index: 35;
+    }
+    @media (min-width: 1024px) { .bottom-nav { display: none; } }
+
+    .bottom-tab {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; color: var(--text-3); font-size: 11px; font-weight: 500;
+    }
+    .bottom-tab svg { width: 20px; height: 20px; }
+    .bottom-tab.active { color: var(--accent-text); font-weight: 600; }
+    .bottom-tab.active::before {
+      content: ""; position: absolute; top: 0; left: 26%; right: 26%; height: 2px;
+      border-radius: 0 0 2px 2px; background: var(--accent);
+    }
+    .tab-alert-dot {
+      position: absolute; top: 10px; right: calc(50% - 14px);
+      width: 7px; height: 7px; border-radius: 50%; background: var(--red); border: 1.5px solid var(--surface);
+    }
+
+    /* ==========================================================================
+       5. MODULES, CARDS, GRIDS, PULSE STRIP & CHARTS
+       ========================================================================== */
+    .view-section { display: flex; flex-direction: column; gap: 18px; animation: fadeSlide 0.2s ease both; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .page-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 30px; font-weight: 400; line-height: 1.1; color: var(--text); }
+    .page-sub { font-size: 13px; color: var(--text-2); margin-top: 3px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow-sm); }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .card-title { font-size: 14.5px; font-weight: 600; color: var(--text); }
+    .card-desc { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 500; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); white-space: nowrap;
+    }
+    .pill.green { background: var(--green-soft); border-color: transparent; color: var(--green); }
+    .pill.red { background: var(--red-soft); border-color: transparent; color: var(--red); }
+    .pill.amber { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
+    .pill.accent { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 900px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-sm); }
+    .kpi-card.clickable { cursor: pointer; transition: border-color 0.15s; }
+    .kpi-card.clickable:hover { border-color: var(--border-strong); }
+    .kpi-label { font-size: 12px; font-weight: 500; color: var(--text-2); }
+    .kpi-val { margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700; color: var(--text); line-height: 1.15; }
+    .kpi-sub { margin-top: 5px; font-size: 11.5px; color: var(--text-3); }
+
+    .grid-2-charts { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 960px) { .grid-2-charts { grid-template-columns: 7fr 5fr; } }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 860px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+
+    .pulse-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+    .pulse-chip {
+      flex-shrink: 0; display: flex; align-items: center; gap: 9px; padding: 8px 12px;
+      border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer;
+    }
+    .pulse-chip:hover { border-color: var(--border-strong); }
+
+    .donut-wrap { position: relative; display: flex; align-items: center; justify-content: center; margin: 6px 0 14px; }
+    .donut-center { position: absolute; text-align: center; pointer-events: none; }
+    .donut-val { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.1; }
+    .donut-lbl { font-size: 11px; color: var(--text-3); margin-top: 3px; }
+    .legend-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .legend-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px;
+    }
+    .legend-left { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--text-2); }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .legend-num { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; color: var(--text); white-space: nowrap; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-pill {
+      height: 32px; padding: 0 12px; border-radius: 8px; font-size: 12.5px; font-weight: 500;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .filter-pill.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+    .devices-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) { .devices-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1140px) { .devices-grid { grid-template-columns: repeat(3, 1fr); } }
+    .device-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .device-card:hover { border-color: var(--border-strong); }
+
+    .battery-track { width: 100%; height: 5px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-top: 4px; }
+    .battery-fill { height: 100%; border-radius: 99px; background: var(--green); }
+
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px;
+      font-size: 12px; font-family: 'JetBrains Mono', monospace; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    }
+    .chip.green { background: var(--green-soft); border-color: transparent; color: var(--green); }
+    .chip.red { background: var(--red-soft); border-color: transparent; color: var(--red); }
+    .chip.accent { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
+    .chip button { font-size: 14px; line-height: 1; opacity: 0.7; }
+    .chip button:hover { opacity: 1; }
+
+    .switch-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer;
+    }
+    .sk-switch {
+      position: relative; width: 42px; height: 24px; appearance: none; -webkit-appearance: none;
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: 999px; cursor: pointer; flex-shrink: 0;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .sk-switch:checked { background: var(--accent); border-color: var(--accent); }
+    .sk-switch::after {
+      content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
+      border-radius: 50%; background: #FFFFFF; transition: transform 0.2s ease;
+    }
+    .sk-switch:checked::after { transform: translateX(18px); }
+
+    /* Sticky Unsaved Changes Bar (Global Rules) */
+    .unsaved-bar {
+      position: sticky; bottom: 74px; z-index: 25;
+      padding: 12px 16px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--accent);
+      box-shadow: var(--shadow-md);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      animation: fadeSlide 0.2s ease both;
+    }
+    @media (min-width: 1024px) { .unsaved-bar { bottom: 20px; } }
+
+    .empty-state {
+      padding: 36px 20px; text-align: center; border-radius: 16px;
+      background: var(--surface); border: 1px dashed var(--border-strong); color: var(--text-3); font-size: 13px;
+    }
+
+    /* ==========================================================================
+       6. MODALS, SLIDE-OVER INSPECTOR & TOASTS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-panel {
+      width: 100%; max-width: 460px; background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; animation: fadeSlide 0.18s ease both;
+    }
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 65; background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(3px);
+      display: flex; justify-content: flex-end;
+    }
+    .drawer-panel {
+      width: 94%; max-width: 440px; height: 100%; background: var(--surface); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; box-shadow: var(--shadow-lg);
+      transform: translateX(100%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-panel.open { transform: translateX(0); }
+
+    .toast-stack {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); z-index: 90;
+      display: flex; flex-direction: column; gap: 8px; width: calc(100% - 32px); max-width: 380px; pointer-events: none;
+    }
+    @media (min-width: 1024px) { .toast-stack { bottom: 24px; left: auto; right: 24px; transform: none; } }
+    .toast-item {
+      pointer-events: auto; padding: 11px 14px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow-md);
+      display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; color: var(--text);
+      animation: fadeSlide 0.2s ease both;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ==================== TOAST NOTIFICATIONS ==================== -->
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <!-- ==================== COMMAND PALETTE (CTRL/CMD + K) ==================== -->
+  <div id="cmd-modal" class="modal-backdrop hidden" style="align-items:flex-start; padding-top:12vh;">
+    <div class="modal-panel" style="max-width:500px;">
+      <div style="display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--border);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmd-input" type="text" placeholder="Jump to student, module, or action..." autocomplete="off"
+          style="flex:1; background:transparent; border:none; outline:none; font-size:14px; color:var(--text);" />
+        <span class="font-mono" style="font-size:11px; padding:2px 6px; border-radius:6px; background:var(--surface-2); color:var(--text-3);">ESC</span>
+      </div>
+      <div id="cmd-results" style="max-height:320px; overflow-y:auto; padding:8px; display:flex; flex-direction:column; gap:2px;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD REAL STUDENT MODAL ==================== -->
+  <div id="add-modal" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+        <h3 style="font-size:15px; font-weight:600;">Add Student Device</h3>
+        <button id="close-add-modal" class="icon-btn" style="width:32px; height:32px;" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="add-real-form" style="padding:18px 20px; display:flex; flex-direction:column; gap:12px;">
+        <div class="field-group">
+          <label class="field-label" for="stu-name">Student Name</label>
+          <input id="stu-name" class="text-input" type="text" required placeholder="e.g., Rohan Verma" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field-group">
+            <label class="field-label" for="stu-batch">Batch / Class</label>
+            <input id="stu-batch" class="text-input" type="text" required placeholder="e.g., Batch A" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="stu-model">Phone Model</label>
+            <input id="stu-model" class="text-input" type="text" placeholder="e.g., Redmi Note 13" />
+          </div>
+        </div>
+        <div style="font-size:12px; color:var(--text-3);">
+          Starts as <strong>Offline</strong> with real telemetry populated automatically once the student's Android phone connects.
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+          <button type="button" id="cancel-add-real" class="btn-secondary">Cancel</button>
+          <button type="submit" id="submit-add-real" class="btn-primary" style="height:36px;">Register Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODULE 0: DISCREET LIVING LOGIN PORTAL ==================== -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-dot-grid" aria-hidden="true"></div>
+    <div class="aurora-layer" aria-hidden="true">
+      <div class="aurora-orb aurora-orb-1"></div>
+      <div class="aurora-orb aurora-orb-2"></div>
+      <div class="aurora-orb aurora-orb-3"></div>
+    </div>
+
+    <button id="login-theme-btn" class="login-theme-toggle" type="button" aria-label="Toggle Theme">
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+
+    <div class="login-card">
+      <div class="emblem-wrap">
+        <div class="emblem-halo"></div>
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none" style="position:relative; z-index:1;">
+          <defs>
+            <linearGradient id="skShieldGrad" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#818CF8"/>
+              <stop offset="100%" stop-color="#34D399"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 7L51 14.5V30.5C51 43.2 43 53.2 32 57C21 53.2 13 43.2 13 30.5V14.5L32 7Z"
+            fill="url(#skShieldGrad)" fill-opacity="0.12" stroke="url(#skShieldGrad)" stroke-width="1.75" stroke-linejoin="round"/>
+          <path d="M32 19C35 24.5 37.2 29.2 37.2 33.8C37.2 37.2 34.8 39.8 32 39.8C29.2 39.8 26.8 37.2 26.8 33.8C26.8 29.2 29 24.5 32 19Z"
+            stroke="url(#skShieldGrad)" stroke-width="1.5" fill="url(#skShieldGrad)" fill-opacity="0.22"/>
+          <circle cx="32" cy="33" r="2.2" fill="#F4F4F5"/>
+        </svg>
+      </div>
+
+      <h1 class="login-wordmark">Sukavach</h1>
+      <p class="login-kicker">Private Portal</p>
+
+      <div id="login-msg" class="login-msg error hidden">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" style="margin-top:1px;"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+        <span id="login-msg-text"></span>
+      </div>
+
+      <form id="login-form" class="login-form">
+        <div class="field-group">
+          <label class="field-label" for="login-email">Email</label>
+          <input id="login-email" class="text-input login-input" type="email" required autocomplete="email" placeholder="name@domain.com" />
+        </div>
+
+        <div class="field-group">
+          <div class="field-row">
+            <label class="field-label" for="login-password">Password</label>
+            <button id="forgot-pw-btn" class="link-btn" type="button">Forgot password?</button>
+          </div>
+          <div class="input-wrap">
+            <input id="login-password" class="text-input login-input has-eye" type="password" required autocomplete="current-password" placeholder="••••••••" />
+            <button id="toggle-pw-btn" class="eye-btn" type="button" aria-label="Toggle password visibility">
+              <svg id="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="eye-closed" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button id="login-submit-btn" class="btn-primary" type="submit" style="margin-top:4px; height:48px;">
+          <span id="login-btn-label">Sign In</span>
+          <span id="login-btn-spinner" class="spinner hidden"></span>
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <span class="pulse-dot"></span>
+        <span>Encrypted Session</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESPONSIVE DASHBOARD SHELL ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-scrim" class="sidebar-scrim hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-left">
+          <div class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+          </div>
+          <div>
+            <div class="brand-title">Sukavach</div>
+            <div class="brand-sub">Senior Control</div>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" style="width:32px; height:32px;" aria-label="Close sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">Operations</div>
+        <button data-nav="overview" class="nav-btn active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span>Command Center</span>
+        </button>
+        <button data-nav="devices" class="nav-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+          <span>Students &amp; Devices</span>
+          <span id="nav-device-count" class="nav-badge">0</span>
+        </button>
+        <button data-nav="alerts" class="nav-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <span>Safety Alerts</span>
+          <span id="nav-alert-count" class="nav-badge danger hidden">0</span>
+        </button>
+        <button data-nav="monitor" class="nav-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></svg>
+          <span>AI &amp; Chat Monitor</span>
+        </button>
+
+        <div class="nav-section">Governance</div>
+        <button data-nav="rules" class="nav-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/></svg>
+          <span>Global Rules Studio</span>
+        </button>
+        <button data-nav="deploy" class="nav-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+          <span>Deploy, PINs &amp; Reports</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="account-card">
+          <div class="account-row">
+            <div id="user-initials" class="account-avatar">SR</div>
+            <div class="account-info">
+              <div id="user-email-display" class="account-email">senior@sukavach</div>
+              <div id="sidebar-sync-pill" class="account-status"><span class="pulse-dot" style="width:6px; height:6px;"></span>Live Sync</div>
+            </div>
+          </div>
+          <button id="signout-btn" class="signout-btn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <!-- Strict 60px Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <span id="topbar-title" class="topbar-title">Command Center</span>
+        </div>
+
+        <div class="topbar-right">
+          <button id="open-cmd-btn" class="cmd-btn" type="button" aria-label="Command Palette">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="cmd-btn-text">Search...</span>
+            <span class="cmd-kbd">⌘K</span>
+          </button>
+          <button id="app-theme-btn" class="icon-btn" type="button" aria-label="Toggle Theme">
+            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button id="topbar-add-btn" class="topbar-add-btn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Add</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="main-content">
+
+        <!-- ==================== MODULE 1: COMMAND CENTER ==================== -->
+        <section id="view-overview" class="view-section">
+          <div class="section-head">
+            <div>
+              <h1 id="overview-greeting" class="page-title">Command Center</h1>
+              <p class="page-sub">Live digital discipline &amp; safety telemetry</p>
+            </div>
+            <span id="overview-status-chip" class="pill green"><span class="pulse-dot" style="width:6px; height:6px;"></span>All students safe</span>
+          </div>
+
+          <!-- 4 Live KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card clickable" data-goto="devices">
+              <div class="kpi-label">Students</div>
+              <div id="kpi-devices" class="kpi-val">0</div>
+              <div id="kpi-devices-sub" class="kpi-sub">0 online now</div>
+            </div>
+            <div class="kpi-card clickable" data-goto="alerts">
+              <div class="kpi-label">Open Alerts</div>
+              <div id="kpi-alerts" class="kpi-val">0</div>
+              <div id="kpi-alerts-sub" class="kpi-sub">All clear</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Study Time Today</div>
+              <div id="kpi-study-time" class="kpi-val">0m</div>
+              <div class="kpi-sub">Synced study logs</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Blocked Attempts</div>
+              <div id="kpi-blocked" class="kpi-val">0</div>
+              <div class="kpi-sub">Today's blocks</div>
+            </div>
+          </div>
+
+          <!-- Student Pulse Strip -->
+          <div class="card" style="padding:14px 16px;">
+            <div class="card-head" style="margin-bottom:10px;">
+              <div>
+                <div class="card-title">Student Pulse</div>
+                <div class="card-desc">Tap any student to open remote controls</div>
+              </div>
+              <button data-goto="devices" class="btn-secondary" style="height:28px; padding:0 10px; font-size:11.5px;">All Students</button>
+            </div>
+            <div id="student-pulse-strip" class="pulse-strip"></div>
+          </div>
+
+          <!-- Interactive SVG Charts (100% Real Data Only) -->
+          <div class="grid-2-charts">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">7-Day Protection Activity</div>
+                  <div class="card-desc">Study events vs. blocked attempts</div>
+                </div>
+                <span id="activity-tip" class="pill font-mono">0 events</span>
+              </div>
+              <div id="activity-chart" style="width:100%; height:200px; position:relative;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Category Breakdown</div>
+                  <div class="card-desc">Computed strictly from live device logs</div>
+                </div>
+              </div>
+              <div class="donut-wrap">
+                <svg id="donut-svg" width="144" height="144" viewBox="0 0 144 144" style="transform:rotate(-90deg);"></svg>
+                <div class="donut-center">
+                  <div id="donut-val" class="donut-val">0%</div>
+                  <div id="donut-lbl" class="donut-lbl">No activity</div>
+                </div>
+              </div>
+              <div id="donut-legend" class="legend-grid"></div>
+            </div>
+          </div>
+
+          <!-- Recent Activity Timeline -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Recent Activity Timeline</div>
+                <div class="card-desc">Live subcollection events across all student devices</div>
+              </div>
+              <button data-goto="monitor" class="btn-secondary" style="height:30px; padding:0 10px; font-size:12px;">AI Monitor</button>
+            </div>
+            <div id="recent-activity-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 2: STUDENTS & DEVICES ==================== -->
+        <section id="view-devices" class="view-section hidden">
+          <div class="section-head">
+            <div>
+              <h1 class="page-title">Students &amp; Devices</h1>
+              <p class="page-sub">Live fleet control, bulk study sessions, and instant device locks</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button id="bulk-study-start" class="btn-primary" style="height:36px; font-size:12.5px;">Start Study Session</button>
+              <button id="bulk-study-end" class="btn-secondary" style="height:36px; font-size:12.5px;">End Session</button>
+              <button id="devices-add-btn" class="btn-secondary" style="height:36px; font-size:12.5px;">+ Add Student</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <input id="device-search" class="text-input" type="text" placeholder="Search name, batch, or model..." style="max-width:280px; height:36px; font-size:13px;" />
+            <div class="pill-group">
+              <button data-dfilter="all" class="filter-pill dfilter active">All</button>
+              <button data-dfilter="online" class="filter-pill dfilter">Online</button>
+              <button data-dfilter="locked" class="filter-pill dfilter">Locked</button>
+              <button data-dfilter="study" class="filter-pill dfilter">Study Mode</button>
+            </div>
+          </div>
+
+          <div id="devices-grid" class="devices-grid"></div>
+          <div id="devices-empty" class="empty-state hidden">No student devices found. Tap <strong>+ Add Student</strong> to register a real device or add a test student from <strong>Deploy, PINs &amp; Reports</strong>.</div>
+        </section>
+
+        <!-- ==================== MODULE 3: SAFETY ALERTS ==================== -->
+        <section id="view-alerts" class="view-section hidden">
+          <div class="section-head">
+            <div>
+              <h1 class="page-title">Safety Alerts</h1>
+              <p class="page-sub">Triage crisis keywords, bypass attempts, and 18+ blocks with persistent notes</p>
+            </div>
+          </div>
+
+          <div class="pill-group">
+            <button data-afilter="open" class="filter-pill afilter active">Open <span id="acnt-open" class="font-mono">0</span></button>
+            <button data-afilter="resolved" class="filter-pill afilter">Resolved <span id="acnt-resolved" class="font-mono">0</span></button>
+            <button data-afilter="all" class="filter-pill afilter">All <span id="acnt-all" class="font-mono">0</span></button>
+          </div>
+
+          <div id="alerts-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+          <div id="alerts-empty" class="empty-state hidden">No safety alerts in this queue.</div>
+        </section>
+
+        <!-- ==================== MODULE 4: AI & CHAT MONITOR ==================== -->
+        <section id="view-monitor" class="view-section hidden">
+          <div class="section-head">
+            <div>
+              <h1 class="page-title">AI &amp; Chat Monitor</h1>
+              <p class="page-sub">Live stream of Gemini, ChatGPT, and WhatsApp logs with crimson crisis flagging</p>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <input id="monitor-search" class="text-input" type="text" placeholder="Search prompts, messages, or student..." style="max-width:300px; height:36px; font-size:13px;" />
+            <div class="pill-group">
+              <button data-mfilter="all" class="filter-pill mfilter active">All</button>
+              <button data-mfilter="gemini" class="filter-pill mfilter">Gemini</button>
+              <button data-mfilter="chatgpt" class="filter-pill mfilter">ChatGPT</button>
+              <button data-mfilter="whatsapp" class="filter-pill mfilter">WhatsApp</button>
+              <button data-mfilter="flagged" class="filter-pill mfilter">Flagged</button>
+            </div>
+          </div>
+
+          <div id="monitor-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+          <div id="monitor-empty" class="empty-state hidden">No Gemini, ChatGPT, or WhatsApp logs recorded yet.</div>
+        </section>
+
+        <!-- ==================== MODULE 5: GLOBAL RULES STUDIO ==================== -->
+        <section id="view-rules" class="view-section hidden">
+          <div class="section-head">
+            <div>
+              <h1 class="page-title">Global Rules Studio</h1>
+              <p class="page-sub">Synced with <span class="font-mono" style="color:var(--accent-text);">settings/global</span> · <span id="rules-saved-at">Not saved yet</span></p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <label class="switch-row">
+              <div>
+                <div style="font-size:13.5px; font-weight:600;">Strict YouTube &amp; Shorts Block</div>
+                <div style="font-size:12px; color:var(--text-3);">Blocks distraction feeds while keeping StudyTube allowed</div>
+              </div>
+              <input id="rule-block-yt" type="checkbox" class="sk-switch" checked />
+            </label>
+            <label class="switch-row">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:13.5px; font-weight:600;">Permanent Verified UPI Bypass</span>
+                  <span class="pill green" style="padding:2px 7px; font-size:10px;">Always On</span>
+                </div>
+                <div style="font-size:12px; color:var(--text-3);">Never interrupts GPay, PhonePe, Paytm, or BHIM payments</div>
+              </div>
+              <input id="rule-upi-bypass" type="checkbox" class="sk-switch" checked />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Blocked Apps</div>
+              <div class="card-desc">Restricted entertainment, social &amp; gaming apps</div>
+              <div id="chips-blockedApps" class="chips-wrap"></div>
+              <div style="display:flex; gap:8px;">
+                <input id="inp-blockedApps" class="text-input" style="height:36px; font-size:13px;" placeholder="Add app name..." />
+                <button data-chip-add="blockedApps" class="btn-secondary" style="height:36px; padding:0 14px;">+</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Blocked Domains (18+ / Bypass)</div>
+              <div class="card-desc">Blocked across browsers and WebViews</div>
+              <div id="chips-blockedDomains" class="chips-wrap"></div>
+              <div style="display:flex; gap:8px;">
+                <input id="inp-blockedDomains" class="text-input" style="height:36px; font-size:13px;" placeholder="e.g., instagram.com" />
+                <button data-chip-add="blockedDomains" class="btn-secondary" style="height:36px; padding:0 14px;">+</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">StudyTube &amp; Devotional Allowlist</div>
+              <div class="card-desc">Always-accessible educational &amp; spiritual channels</div>
+              <div id="chips-studyChannels" class="chips-wrap"></div>
+              <div style="display:flex; gap:8px;">
+                <input id="inp-studyChannels" class="text-input" style="height:36px; font-size:13px;" placeholder="Add channel..." />
+                <button data-chip-add="studyChannels" class="btn-secondary" style="height:36px; padding:0 14px;">+</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Verified UPI Whitelist</div>
+              <div class="card-desc">Zero-interruption payment apps</div>
+              <div id="chips-upiWhitelist" class="chips-wrap"></div>
+              <div style="display:flex; gap:8px;">
+                <input id="inp-upiWhitelist" class="text-input" style="height:36px; font-size:13px;" placeholder="Add UPI app..." />
+                <button data-chip-add="upiWhitelist" class="btn-secondary" style="height:36px; padding:0 14px;">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Crisis &amp; Self-Harm Alert Keywords</div>
+            <div class="card-desc">Triggers immediate alerts and highlights matches in crimson across Alerts &amp; AI Monitor</div>
+            <div id="chips-alertKeywords" class="chips-wrap"></div>
+            <div style="display:flex; gap:8px; max-width:440px;">
+              <input id="inp-alertKeywords" class="text-input" style="height:36px; font-size:13px;" placeholder="Add keyword..." />
+              <button data-chip-add="alertKeywords" class="btn-secondary" style="height:36px; padding:0 14px;">+</button>
+            </div>
+          </div>
+
+          <!-- Sticky Unsaved Changes Bar -->
+          <div id="unsaved-bar" class="unsaved-bar hidden">
+            <span style="font-size:13px; font-weight:600; color:var(--accent-text);">You have unsaved rule changes</span>
+            <div style="display:flex; gap:8px;">
+              <button id="discard-rules-btn" class="btn-secondary" type="button">Discard</button>
+              <button id="save-rules-btn" class="btn-primary" type="button" style="height:36px;">
+                <span id="save-rules-lbl">Save to Cloud</span>
+                <span id="save-rules-spin" class="spinner hidden"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 6: DEPLOY, PINS & REPORTS ==================== -->
+        <section id="view-deploy" class="view-section hidden">
+          <div class="section-head">
+            <div>
+              <h1 class="page-title">Deploy, PINs &amp; Reports</h1>
+              <p class="page-sub">Live connection diagnostics, masked PIN vault, Android checklist, and safe CSV exports</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Real Connection Diagnostics -->
+            <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+              <div class="card-title">Live Connection Diagnostics</div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; padding:8px 12px; border-radius:10px; background:var(--surface-2);">
+                <span style="color:var(--text-2);">Browser Network</span>
+                <span id="diag-net" class="font-mono" style="font-weight:600; color:var(--green);">Online</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; padding:8px 12px; border-radius:10px; background:var(--surface-2); gap:8px;">
+                <span style="color:var(--text-2);">Firebase Auth</span>
+                <span id="diag-auth" class="font-mono" style="font-size:12px; overflow:hidden; text-overflow:ellipsis;">—</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; padding:8px 12px; border-radius:10px; background:var(--surface-2);">
+                <span style="color:var(--text-2);">Firestore Live Sync</span>
+                <span id="diag-sync" class="font-mono" style="font-weight:600; color:var(--green);">Connected</span>
+              </div>
+              <div id="diag-error-box" class="hidden" style="padding:10px 12px; border-radius:10px; background:var(--red-soft); color:var(--red); font-size:12px;"></div>
+            </div>
+
+            <!-- Active Deactivation PINs Vault -->
+            <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+              <div class="card-title">Active Deactivation PINs Vault</div>
+              <div class="card-desc">Masked by default · 15-minute cryptographic expiry</div>
+              <div id="pins-vault-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Tickable Android Provisioning Checklist -->
+            <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+              <div class="card-title">Android Provisioning Checklist (<span class="font-mono" style="font-size:12px;">com.sukavach.app</span>)</div>
+              <div id="checklist-container" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+
+            <!-- Test Data & Safe CSV Exports -->
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+                <div class="card-title">Test Data Utilities</div>
+                <div class="card-desc">Create tagged test records (<span class="font-mono">isTest: true</span>) or wipe them cleanly</div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  <button id="add-test-student-btn" class="btn-secondary" type="button">+ Add Test Student</button>
+                  <button id="clear-test-data-btn" class="btn-danger hidden" type="button">Clear Test Data</button>
+                </div>
+              </div>
+
+              <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+                <div class="card-title">Safe CSV Exports</div>
+                <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--text-2); cursor:pointer;">
+                  <input id="csv-include-pins" type="checkbox" style="width:15px; height:15px; accent-color:var(--accent);" />
+                  <span>Include active deactivation PINs (unchecked by default)</span>
+                </label>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  <button id="export-devices-csv" class="btn-secondary" type="button">Export Devices CSV</button>
+                  <button id="export-alerts-csv" class="btn-secondary" type="button">Export Alerts CSV</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Fixed 4-Tab Mobile Bottom Nav -->
+    <nav class="bottom-nav" aria-label="Mobile Navigation">
+      <button data-nav="overview" class="bottom-tab active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button data-nav="devices" class="bottom-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+        <span>Devices</span>
+      </button>
+      <button data-nav="alerts" class="bottom-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        <span>Alerts</span>
+        <span id="mobile-alert-dot" class="tab-alert-dot hidden"></span>
+      </button>
+      <button data-nav="rules" class="bottom-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/></svg>
+        <span>Rules</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== SLIDE-OVER REMOTE CONTROL INSPECTOR ==================== -->
+  <div id="inspector-backdrop" class="drawer-backdrop hidden">
+    <div id="inspector-panel" class="drawer-panel">
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border); display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+        <div style="min-width:0;">
+          <h2 id="insp-name" style="font-size:17px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Student</h2>
+          <p id="insp-meta" class="font-mono" style="font-size:11.5px; color:var(--text-3); margin-top:3px;"></p>
+        </div>
+        <button id="close-inspector-btn" class="icon-btn" style="width:34px; height:34px;" aria-label="Close inspector">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div style="flex:1; overflow-y:auto; padding:18px 20px; display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-3);">Remote Controls</div>
+          <label class="switch-row">
+            <div><div style="font-size:13px; font-weight:600;">Instant Device Lock</div><div style="font-size:11.5px; color:var(--text-3);">Lock student screen immediately</div></div>
+            <input id="insp-lock" type="checkbox" class="sk-switch" />
+          </label>
+          <label class="switch-row">
+            <div><div style="font-size:13px; font-weight:600;">Study Mode</div><div style="font-size:11.5px; color:var(--text-3);">Allow only StudyTube, devotional &amp; UPI</div></div>
+            <input id="insp-study" type="checkbox" class="sk-switch" />
+          </label>
+        </div>
+
+        <!-- Cryptographically Secure 6-Digit Deactivation PIN (Masked by default) -->
+        <div style="padding:14px; border-radius:14px; background:var(--surface-2); border:1px solid var(--border); display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:12.5px; font-weight:600;">15-Min Secure Deactivation PIN</span>
+            <button id="insp-gen-pin" class="btn-secondary" style="height:28px; padding:0 10px; font-size:11.5px;">Generate</button>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span id="insp-pin-val" class="font-mono" style="font-size:22px; font-weight:700; letter-spacing:0.2em; color:var(--green);">••••••</span>
+            <div style="display:flex; gap:6px;">
+              <button id="insp-reveal-pin" class="icon-btn" style="width:32px; height:32px;" aria-label="Reveal PIN">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <button id="insp-copy-pin" class="btn-secondary" style="height:32px; padding:0 10px; font-size:12px;">Copy</button>
+            </div>
+          </div>
+          <div id="insp-pin-exp" style="font-size:11px; color:var(--text-3);">No active PIN</div>
+        </div>
+
+        <!-- Senior Notes Editor -->
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-3);">Senior Notes</div>
+          <textarea id="insp-notes" class="text-area" placeholder="Private notes for this student..."></textarea>
+          <button id="insp-save-notes" class="btn-secondary" style="align-self:flex-end; height:32px;">Save Notes</button>
+        </div>
+
+        <!-- Live Device Timeline -->
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-3);">Live Device Timeline</div>
+          <div id="insp-logs-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- Cascading Delete (Inline Confirmation) -->
+        <div style="padding-top:12px; border-top:1px solid var(--border);">
+          <button id="insp-delete-init" class="btn-danger" style="width:100%;">Delete Device &amp; All Logs</button>
+          <div id="insp-delete-confirm" class="hidden" style="padding:12px; border-radius:12px; background:var(--red-soft); border:1px solid rgba(244,63,94,0.28); display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <span style="font-size:12.5px; font-weight:600; color:var(--red);">Delete device &amp; subcollection logs?</span>
+            <div style="display:flex; gap:6px;">
+              <button id="insp-delete-cancel" class="btn-secondary" style="height:30px; padding:0 10px; font-size:12px;">Cancel</button>
+              <button id="insp-delete-yes" class="btn-danger" style="height:30px; padding:0 10px; font-size:12px;">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE v10.12.2 MODULAR APPLICATION ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      getDoc,
+      getDocs,
+      collection,
+      onSnapshot,
+      writeBatch,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCF-qJAOJWEoPq0DJO-RHUs1y5Dgn5hVEU",
+      authDomain: "sukavach.firebaseapp.com",
+      projectId: "sukavach",
+      storageBucket: "sukavach.firebasestorage.app",
+      messagingSenderId: "341683072556",
+      appId: "1:341683072556:web:a742353fec20f8b4922b89"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // ==================== THEME SYSTEM ====================
+    function syncThemeIcons() {
+      const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+      document.querySelectorAll(".icon-sun").forEach((el) => el.classList.toggle("hidden", !isDark));
+      document.querySelectorAll(".icon-moon").forEach((el) => el.classList.toggle("hidden", isDark));
+      const meta = document.getElementById("meta-theme-color");
+      if (meta) meta.setAttribute("content", isDark ? "#09090B" : "#F7F6F2");
+    }
+    syncThemeIcons();
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("sukavach_theme", next); } catch {}
+      syncThemeIcons();
+    }
+    document.getElementById("login-theme-btn").addEventListener("click", toggleTheme);
+    document.getElementById("app-theme-btn").addEventListener("click", toggleTheme);
+
+    // Password Eye Toggle
+    const pwInput = document.getElementById("login-password");
+    document.getElementById("toggle-pw-btn").addEventListener("click", () => {
+      const show = pwInput.type === "password";
+      pwInput.type = show ? "text" : "password";
+      document.getElementById("eye-open").classList.toggle("hidden", show);
+      document.getElementById("eye-closed").classList.toggle("hidden", !show);
+    });
+
+    // ==================== STATE & UTILITIES ====================
+    const DEFAULT_RULES = {
+      blockYouTubeShorts: true,
+      zeroInterruptionUpi: true,
+      blockedApps: ["YouTube", "Instagram", "Snapchat", "BGMI", "Free Fire", "Telegram"],
+      blockedDomains: ["pornhub.com", "xvideos.com", "instagram.com", "snapchat.com"],
+      studyChannels: ["Physics Wallah", "Khan Academy", "Vedabase", "NCERT Official", "Bhagavad Gita"],
+      upiWhitelist: ["Google Pay", "PhonePe", "Paytm", "BHIM UPI"],
+      alertKeywords: ["suicide", "self harm", "kill myself", "uninstall sukavach", "vpn bypass"],
+      updatedAt: null
+    };
+
+    const CHECKLIST_ITEMS = [
+      { id: "apk", label: "Install Sukavach.apk on student Android phone" },
+      { id: "acc", label: "Enable Accessibility Service & Usage Access permissions" },
+      { id: "noti", label: "Grant Notification Listener for Gemini/ChatGPT/WhatsApp monitoring" },
+      { id: "dpc", label: "Lock Device Owner policy via ADB to prevent uninstall" },
+      { id: "verify", label: "Verify live heartbeat & test alert on this dashboard" }
+    ];
+
+    const state = {
+      user: null,
+      activeView: "overview",
+      devices: [],
+      alerts: [],
+      logsByDevice: new Map(), // deviceId -> array of logs (live subcollection listeners)
+      logUnsubs: new Map(),    // deviceId -> unsubscribe fn
+      allLogs: [],
+      savedRules: structuredClone(DEFAULT_RULES),
+      draftRules: structuredClone(DEFAULT_RULES),
+      rulesDirty: false,
+      alertDrafts: new Map(),  // alertId -> in-progress resolution note text
+      revealedPins: new Set(), // deviceIds whose PIN is currently unmasked
+      inspPinRevealed: false,
+      deviceSearch: "",
+      deviceFilter: "all",
+      alertFilter: "open",
+      monitorSearch: "",
+      monitorFilter: "all",
+      activeDeviceId: null,
+      syncError: "",
+      unsubDevices: null,
+      unsubAlerts: null
+    };
+
+    const VIEW_TITLES = {
+      overview: "Command Center",
+      devices: "Students & Devices",
+      alerts: "Safety Alerts",
+      monitor: "AI & Chat Monitor",
+      rules: "Global Rules Studio",
+      deploy: "Deploy, PINs & Reports"
+    };
+
+    const escapeHtml = (s) => String(s ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+    const toDate = (ts) => {
+      if (!ts) return null;
+      if (typeof ts.toDate === "function") return ts.toDate();
+      const d = new Date(ts);
+      return isNaN(d.getTime()) ? null : d;
+    };
+
+    const relTime = (ts) => {
+      const d = toDate(ts);
+      if (!d) return "Never";
+      const s = Math.floor((Date.now() - d.getTime()) / 1000);
+      if (s < 60) return "Just now";
+      const m = Math.floor(s / 60);
+      if (m < 60) return `${m}m ago`;
+      const h = Math.floor(m / 60);
+      return h < 24 ? `${h}h ago` : d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+    };
+
+    const fmtMins = (m) => {
+      const n = Math.round(Number(m) || 0);
+      if (n < 60) return `${n}m`;
+      const h = Math.floor(n / 60);
+      const r = n % 60;
+      return r ? `${h}h ${r}m` : `${h}h`;
+    };
+
+    // Cryptographically secure 6-digit PIN
+    function generateSecurePin() {
+      const arr = new Uint32Array(1);
+      crypto.getRandomValues(arr);
+      return String(100000 + (arr[0] % 900000));
+    }
+
+    function isPinActive(d) {
+      if (!d || !d.deactivationPin) return false;
+      const exp = toDate(d.pinExpiresAt);
+      return !exp || exp.getTime() > Date.now();
+    }
+
+    function showToast(msg, type = "success") {
+      const stack = document.getElementById("toast-stack");
+      const dotColor = type === "error" ? "var(--red)" : type === "info" ? "var(--accent)" : "var(--green)";
+      const el = document.createElement("div");
+      el.className = "toast-item";
+      el.innerHTML = `<span style="width:8px; height:8px; border-radius:50%; background:${dotColor}; flex-shrink:0;"></span><span>${escapeHtml(msg)}</span>`;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.2s";
+        setTimeout(() => el.remove(), 220);
+      }, 3200);
+    }
+
+    function copyText(text, successMsg = "Copied to clipboard") {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg, "success");
+      } catch {
+        showToast("Copy failed", "error");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== AUTHENTICATION (12s TIMEOUT + FORGOT PASSWORD) ====================
+    const loginBtn = document.getElementById("login-submit-btn");
+    const loginMsg = document.getElementById("login-msg");
+    const loginMsgText = document.getElementById("login-msg-text");
+
+    function showLoginMessage(text, isError = true) {
+      loginMsg.className = `login-msg ${isError ? "error" : "info"}`;
+      loginMsgText.textContent = text;
+      loginMsg.classList.remove("hidden");
+    }
+
+    function setLoginBusy(busy) {
+      loginBtn.disabled = busy;
+      document.getElementById("login-btn-label").textContent = busy ? "Signing In..." : "Sign In";
+      document.getElementById("login-btn-spinner").classList.toggle("hidden", !busy);
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginMsg.classList.add("hidden");
+      setLoginBusy(true);
+      const email = document.getElementById("login-email").value.trim();
+      const password = pwInput.value;
+      let timer;
+      try {
+        await Promise.race([
+          signInWithEmailAndPassword(auth, email, password),
+          new Promise((_, rej) => {
+            timer = setTimeout(() => rej(new Error("Sign-in timed out after 12s. Check your network and try again.")), 12000);
+          })
+        ]);
+      } catch (err) {
+        if (err.code === "auth/unauthorized-domain") {
+          showLoginMessage(`This domain (${window.location.hostname}) is not authorized in Firebase. Add it under Authentication → Settings → Authorized domains.`);
+        } else if (["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found"].includes(err.code)) {
+          showLoginMessage("Incorrect email or password.");
+        } else if (err.code === "auth/too-many-requests") {
+          showLoginMessage("Too many attempts. Please wait a moment before trying again.");
+        } else if (err.code === "auth/network-request-failed") {
+          showLoginMessage("Network error. Check your internet connection.");
+        } else {
+          showLoginMessage(err.message || "Unable to sign in.");
+        }
+      } finally {
+        clearTimeout(timer);
+        setLoginBusy(false);
+      }
+    });
+
+    document.getElementById("forgot-pw-btn").addEventListener("click", async () => {
+      const email = document.getElementById("login-email").value.trim();
+      if (!email) {
+        showLoginMessage("Enter your email address first, then tap Forgot password?");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showLoginMessage(`Password reset link sent to ${email}. Check your inbox or spam folder.`, false);
+      } catch (err) {
+        showLoginMessage(err.message || "Could not send password reset email.");
+      }
+    });
+
+    document.getElementById("signout-btn").addEventListener("click", async () => {
+      try {
+        cleanupListeners();
+        await signOut(auth);
+        showToast("Signed out", "info");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        state.user = user;
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("app-shell").classList.remove("hidden");
+        document.getElementById("user-email-display").textContent = user.email || "senior@sukavach";
+        document.getElementById("user-initials").textContent = (user.email || "SR").slice(0, 2).toUpperCase();
+        const hr = new Date().getHours();
+        const greet = hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : "Good Evening";
+        document.getElementById("overview-greeting").textContent = `${greet}, Senior`;
+        initListeners();
+        loadGlobalRules();
+        renderDiagnostics();
+        renderChecklist();
+        switchView(state.activeView);
+      } else {
+        state.user = null;
+        cleanupListeners();
+        document.getElementById("app-shell").classList.add("hidden");
+        document.getElementById("login-screen").classList.remove("hidden");
+      }
+    });
+
+    // ==================== NAVIGATION & COMMAND PALETTE ====================
+    const sidebar = document.getElementById("sidebar");
+    const scrim = document.getElementById("sidebar-scrim");
+    const closeSidebar = () => { sidebar.classList.remove("open"); scrim.classList.add("hidden"); };
+    document.getElementById("open-sidebar-btn").addEventListener("click", () => { sidebar.classList.add("open"); scrim.classList.remove("hidden"); });
+    document.getElementById("close-sidebar-btn").addEventListener("click", closeSidebar);
+    scrim.addEventListener("click", closeSidebar);
+
+    function switchView(name) {
+      state.activeView = name;
+      document.getElementById("topbar-title").textContent = VIEW_TITLES[name] || "Sukavach";
+      document.querySelectorAll(".view-section").forEach((s) => s.classList.add("hidden"));
+      const target = document.getElementById(`view-${name}`);
+      if (target) target.classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.nav === name));
+      document.querySelectorAll(".bottom-tab").forEach((b) => b.classList.toggle("active", b.dataset.nav === name));
+      closeSidebar();
+      if (name === "deploy") { renderDiagnostics(); renderPinsVault(); }
+    }
+
+    document.querySelectorAll("[data-nav]").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.nav)));
+    document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.goto)));
+
+    // Command Palette
+    const cmdModal = document.getElementById("cmd-modal");
+    const cmdInput = document.getElementById("cmd-input");
+    const cmdResults = document.getElementById("cmd-results");
+    const openCmd = () => { cmdModal.classList.remove("hidden"); cmdInput.value = ""; renderCmd(""); setTimeout(() => cmdInput.focus(), 20); };
+    const closeCmd = () => cmdModal.classList.add("hidden");
+    document.getElementById("open-cmd-btn").addEventListener("click", openCmd);
+    cmdModal.addEventListener("click", (e) => { if (e.target === cmdModal) closeCmd(); });
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (state.user) openCmd(); }
+      if (e.key === "Escape") closeCmd();
+    });
+
+    function renderCmd(q) {
+      const t = q.toLowerCase().trim();
+      const items = [
+        ...state.devices.filter((d) => !t || (d.studentName || "").toLowerCase().includes(t)).slice(0, 4).map((d) => ({ label: `Inspect Student: ${d.studentName}`, run: () => openInspector(d.id) })),
+        { label: "Command Center", run: () => switchView("overview") },
+        { label: "Students & Devices", run: () => switchView("devices") },
+        { label: "Safety Alerts", run: () => switchView("alerts") },
+        { label: "AI & Chat Monitor", run: () => switchView("monitor") },
+        { label: "Global Rules Studio", run: () => switchView("rules") },
+        { label: "Deploy, PINs & Reports", run: () => switchView("deploy") },
+        { label: "Add Real Student", run: openAddModal },
+        { label: "Toggle Theme", run: toggleTheme }
+      ].filter((x) => !t || x.label.toLowerCase().includes(t));
+
+      cmdResults.innerHTML = items.map((x, i) => `<button data-ci="${i}" class="nav-btn" style="padding:9px 12px; font-size:13px;">${escapeHtml(x.label)}</button>`).join("");
+      cmdResults.querySelectorAll("[data-ci]").forEach((b) => b.addEventListener("click", () => { closeCmd(); items[Number(b.dataset.ci)].run(); }));
+    }
+    cmdInput.addEventListener("input", (e) => renderCmd(e.target.value));
+
+    // ==================== LIVE FIRESTORE LISTENERS (INCLUDING SUBCOLLECTION LOGS) ====================
+    function cleanupListeners() {
+      if (state.unsubDevices) { state.unsubDevices(); state.unsubDevices = null; }
+      if (state.unsubAlerts) { state.unsubAlerts(); state.unsubAlerts = null; }
+      for (const unsub of state.logUnsubs.values()) { try { unsub(); } catch {} }
+      state.logUnsubs.clear();
+      state.logsByDevice.clear();
+      state.allLogs = [];
+    }
+
+    function rebuildAllLogs() {
+      const merged = [];
+      for (const arr of state.logsByDevice.values()) merged.push(...arr);
+      merged.sort((a, b) => (toDate(b.timestamp)?.getTime() || 0) - (toDate(a.timestamp)?.getTime() || 0));
+      state.allLogs = merged;
+    }
+
+    function syncLogListeners() {
+      const currentIds = new Set(state.devices.map((d) => d.id));
+      // Cleanly unsubscribe removed devices
+      for (const [devId, unsub] of state.logUnsubs.entries()) {
+        if (!currentIds.has(devId)) {
+          try { unsub(); } catch {}
+          state.logUnsubs.delete(devId);
+          state.logsByDevice.delete(devId);
+        }
+      }
+      // Attach live onSnapshot listener for each device's logs subcollection
+      for (const dev of state.devices) {
+        if (!state.logUnsubs.has(dev.id)) {
+          const unsub = onSnapshot(collection(db, "devices", dev.id, "logs"), (snap) => {
+            const devObj = state.devices.find((x) => x.id === dev.id);
+            const sName = devObj ? devObj.studentName : (dev.studentName || "Student");
+            const arr = snap.docs.map((docSnap) => ({
+              id: docSnap.id,
+              deviceId: dev.id,
+              studentName: sName,
+              ...docSnap.data()
+            }));
+            state.logsByDevice.set(dev.id, arr);
+            rebuildAllLogs();
+            renderOverview();
+            renderDevices();
+            renderMonitor();
+            if (state.activeDeviceId === dev.id) renderInspectorTimeline(dev.id);
+          }, (err) => {
+            state.syncError = `Logs sync error: ${err.message}`;
+            renderDiagnostics();
+          });
+          state.logUnsubs.set(dev.id, unsub);
+        }
+      }
+    }
+
+    function initListeners() {
+      cleanupListeners();
+      state.syncError = "";
+
+      state.unsubDevices = onSnapshot(collection(db, "devices"), (snap) => {
+        state.syncError = "";
+        state.devices = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        state.devices.sort((a, b) => (a.studentName || "").localeCompare(b.studentName || ""));
+        syncLogListeners();
+        renderOverview();
+        renderDevices();
+        renderPinsVault();
+        renderDiagnostics();
+        if (state.activeDeviceId) refreshInspectorHeader();
+      }, (err) => {
+        state.syncError = `Devices sync problem: ${err.message}`;
+        renderDiagnostics();
+        showToast("Sync problem — check Deploy tab", "error");
+      });
+
+      state.unsubAlerts = onSnapshot(collection(db, "alerts"), (snap) => {
+        state.alerts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        state.alerts.sort((a, b) => (toDate(b.timestamp)?.getTime() || 0) - (toDate(a.timestamp)?.getTime() || 0));
+        renderOverview();
+        renderAlerts();
+        renderDiagnostics();
+      }, (err) => {
+        state.syncError = `Alerts sync problem: ${err.message}`;
+        renderDiagnostics();
+      });
+    }
+
+    // ==================== MODULE 1: COMMAND CENTER ====================
+    function isDeviceLocked(d) { return d.locked === true || d.status === "locked"; }
+    function isDeviceOnline(d) { return !isDeviceLocked(d) && (d.status === "online" || d.online === true); }
+
+    function renderOverview() {
+      const total = state.devices.length;
+      const online = state.devices.filter(isDeviceOnline).length;
+      const openAlerts = state.alerts.filter((a) => !a.resolved);
+      const todayKey = new Date().toDateString();
+
+      const blockedToday = state.allLogs.filter((l) => {
+        if (l.category !== "blocked") return false;
+        const dt = toDate(l.timestamp);
+        return !dt || dt.toDateString() === todayKey;
+      }).length;
+
+      const studyMinsToday = state.allLogs
+        .filter((l) => {
+          if (l.category !== "study") return false;
+          const dt = toDate(l.timestamp);
+          return !dt || dt.toDateString() === todayKey;
+        })
+        .reduce((sum, l) => sum + (Number(l.durationMins) || 0), 0);
+
+      // Badges
+      document.getElementById("nav-device-count").textContent = total;
+      const navAlert = document.getElementById("nav-alert-count");
+      const mobDot = document.getElementById("mobile-alert-dot");
+      if (openAlerts.length > 0) {
+        navAlert.textContent = openAlerts.length;
+        navAlert.classList.remove("hidden");
+        mobDot.classList.remove("hidden");
+      } else {
+        navAlert.classList.add("hidden");
+        mobDot.classList.add("hidden");
+      }
+
+      // Status Chip
+      const chip = document.getElementById("overview-status-chip");
+      if (openAlerts.length > 0) {
+        chip.className = "pill red";
+        chip.innerHTML = `<span class="pulse-dot red" style="width:6px; height:6px;"></span>${openAlerts.length} alert${openAlerts.length === 1 ? "" : "s"} open`;
+      } else {
+        chip.className = "pill green";
+        chip.innerHTML = `<span class="pulse-dot" style="width:6px; height:6px;"></span>All students safe`;
+      }
+
+      // KPIs
+      document.getElementById("kpi-devices").textContent = total;
+      document.getElementById("kpi-devices-sub").textContent = `${online} online now`;
+      document.getElementById("kpi-alerts").textContent = openAlerts.length;
+      document.getElementById("kpi-alerts-sub").textContent = openAlerts.length > 0 ? `${openAlerts.length} pending review` : "All clear";
+      document.getElementById("kpi-study-time").textContent = fmtMins(studyMinsToday);
+      document.getElementById("kpi-blocked").textContent = blockedToday;
+
+      // Student Pulse Strip
+      const pulseEl = document.getElementById("student-pulse-strip");
+      pulseEl.innerHTML = state.devices.length ? state.devices.map((d) => {
+        const locked = isDeviceLocked(d);
+        const on = isDeviceOnline(d);
+        const dotColor = locked ? "var(--red)" : on ? "var(--green)" : "var(--text-3)";
+        const sub = locked ? "Locked" : d.studyMode ? "Study Mode" : on ? "Online" : "Offline";
+        return `
+          <div class="pulse-chip" data-pulse-dev="${escapeHtml(d.id)}">
+            <span style="width:8px; height:8px; border-radius:50%; background:${dotColor};"></span>
+            <div>
+              <div style="font-size:12.5px; font-weight:600; line-height:1.2;">${escapeHtml(d.studentName)}</div>
+              <div style="font-size:11px; color:var(--text-3);">${sub}</div>
+            </div>
+          </div>
+        `;
+      }).join("") : `<span style="font-size:12.5px; color:var(--text-3);">No student devices enrolled yet.</span>`;
+      pulseEl.querySelectorAll("[data-pulse-dev]").forEach((el) => el.addEventListener("click", () => openInspector(el.dataset.pulseDev)));
+
+      renderActivityChart();
+      renderDonutChart();
+
+      // Recent Activity Timeline
+      const recEl = document.getElementById("recent-activity-list");
+      const recent = state.allLogs.slice(0, 6);
+      recEl.innerHTML = recent.length ? recent.map((l) => `
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:11px; background:var(--surface-2); border:1px solid var(--border);">
+          <div style="min-width:0;">
+            <div style="font-size:12.5px; font-weight:600;">
+              <span style="color:var(--accent-text);">${escapeHtml(l.appName || "Activity")}</span>
+              <span style="color:var(--text-2); font-weight:500;"> · ${escapeHtml(l.studentName)}</span>
+            </div>
+            <div style="font-size:12px; color:var(--text-2); margin-top:2px;">${escapeHtml(l.detail || "")}</div>
+          </div>
+          <span class="font-mono" style="font-size:11px; color:var(--text-3); white-space:nowrap;">${relTime(l.timestamp)}</span>
+        </div>
+      `).join("") : `<div style="padding:18px 0; text-align:center; font-size:12.5px; color:var(--text-3);">No activity logs synced yet.</div>`;
+    }
+
+    function renderActivityChart() {
+      const wrap = document.getElementById("activity-chart");
+      const tip = document.getElementById("activity-tip");
+      const W = 540, H = 190, padX = 26, padY = 24;
+
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() - i);
+        days.push({
+          key: d.toDateString(),
+          label: i === 0 ? "Today" : d.toLocaleDateString("en-IN", { weekday: "short" }),
+          study: 0,
+          blocked: 0
+        });
+      }
+
+      state.allLogs.forEach((l) => {
+        const dt = toDate(l.timestamp);
+        if (!dt) return;
+        const k = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).toDateString();
+        const b = days.find((x) => x.key === k);
+        if (!b) return;
+        if (l.category === "blocked") b.blocked += 1;
+        else if (l.category === "study") b.study += 1;
+      });
+
+      const totalEvents = days.reduce((acc, d) => acc + d.study + d.blocked, 0);
+      tip.textContent = `${totalEvents} event${totalEvents === 1 ? "" : "s"}`;
+      const xPos = (i) => padX + (i * (W - padX * 2)) / 6;
+      const baseY = H - padY;
+
+      if (totalEvents === 0) {
+        wrap.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:100%; overflow:visible;">
+            <line x1="${padX}" y1="${baseY}" x2="${W - padX}" y2="${baseY}" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 4" />
+            ${days.map((d, i) => `
+              <circle cx="${xPos(i)}" cy="${baseY}" r="3" fill="var(--text-3)" opacity="0.45" />
+              <text x="${xPos(i)}" y="${H - 4}" text-anchor="middle" fill="var(--text-3)" font-size="10.5" font-family="JetBrains Mono, monospace">${d.label}</text>
+            `).join("")}
+          </svg>
+          <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding-bottom:24px; pointer-events:none;">
+            <span class="pill">No activity recorded yet</span>
+          </div>
+        `;
+        return;
+      }
+
+      const maxVal = Math.max(...days.map((d) => Math.max(d.study, d.blocked)), 2);
+      const yPos = (v) => baseY - (v / maxVal) * (H - padY * 2 - 10);
+      const studyPts = days.map((d, i) => [xPos(i), yPos(d.study)]);
+      const buildSmooth = (pts) => {
+        let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const cx = ((pts[i][0] + pts[i + 1][0]) / 2).toFixed(1);
+          d += ` C ${cx} ${pts[i][1].toFixed(1)}, ${cx} ${pts[i + 1][1].toFixed(1)}, ${pts[i + 1][0].toFixed(1)} ${pts[i + 1][1].toFixed(1)}`;
+        }
+        return d;
+      };
+      const studyLine = buildSmooth(studyPts);
+      const studyArea = `${studyLine} L ${xPos(6).toFixed(1)} ${baseY} L ${xPos(0).toFixed(1)} ${baseY} Z`;
+      const blockLine = days.map((d, i) => `${i === 0 ? "M" : "L"} ${xPos(i).toFixed(1)} ${yPos(d.blocked).toFixed(1)}`).join(" ");
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:100%; overflow:visible;">
+          <defs>
+            <linearGradient id="skAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6366F1" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="${padX}" y1="${baseY}" x2="${W - padX}" y2="${baseY}" stroke="var(--border)" stroke-width="1" />
+          <path d="${studyArea}" fill="url(#skAreaGrad)" />
+          <path d="${studyLine}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" />
+          <path d="${blockLine}" fill="none" stroke="var(--red)" stroke-width="1.75" stroke-dasharray="4 4" stroke-linecap="round" />
+          ${days.map((d, i) => `
+            <g class="chart-pt" data-lbl="${d.label}" data-s="${d.study}" data-b="${d.blocked}" style="cursor:pointer;">
+              <circle cx="${xPos(i)}" cy="${yPos(d.study)}" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5" />
+              <circle cx="${xPos(i)}" cy="${yPos(d.blocked)}" r="3.2" fill="var(--red)" />
+              <text x="${xPos(i)}" y="${H - 4}" text-anchor="middle" fill="var(--text-3)" font-size="10.5" font-family="JetBrains Mono, monospace">${d.label}</text>
+            </g>
+          `).join("")}
+        </svg>
+      `;
+      wrap.querySelectorAll(".chart-pt").forEach((g) => {
+        const show = () => { tip.textContent = `${g.dataset.lbl}: ${g.dataset.s} study · ${g.dataset.b} blocked`; };
+        g.addEventListener("mouseenter", show);
+        g.addEventListener("click", show);
+      });
+    }
+
+    function renderDonutChart() {
+      const mins = { study: 0, upi: 0, ai: 0, blocked: 0 };
+      state.allLogs.forEach((l) => {
+        const dur = Number(l.durationMins) || 0;
+        if (l.category === "study") mins.study += dur;
+        else if (l.category === "upi") mins.upi += dur;
+        else if (l.category === "ai") mins.ai += dur;
+        else if (l.category === "blocked") mins.blocked += dur;
+      });
+      const totalMins = mins.study + mins.upi + mins.ai + mins.blocked;
+      const segs = [
+        { label: "StudyTube", color: "#6366F1", val: mins.study },
+        { label: "UPI & Utility", color: "#10B981", val: mins.upi },
+        { label: "AI Chats", color: "#F59E0B", val: mins.ai },
+        { label: "Blocked", color: "#F43F5E", val: mins.blocked }
+      ];
+      const svg = document.getElementById("donut-svg");
+      const R = 54, C = 2 * Math.PI * R;
+
+      if (totalMins === 0) {
+        svg.innerHTML = `<circle cx="72" cy="72" r="${R}" fill="none" stroke="var(--ring-track)" stroke-width="13" />`;
+        document.getElementById("donut-val").textContent = "0%";
+        document.getElementById("donut-lbl").textContent = "No activity";
+      } else {
+        let offset = 0;
+        svg.innerHTML = `<circle cx="72" cy="72" r="${R}" fill="none" stroke="var(--ring-track)" stroke-width="13" />` +
+          segs.filter((s) => s.val > 0).map((s) => {
+            const len = (s.val / totalMins) * C;
+            const seg = `<circle cx="72" cy="72" r="${R}" fill="none" stroke="${s.color}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${Math.max(len - 4, 2).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" />`;
+            offset += len;
+            return seg;
+          }).join("");
+        document.getElementById("donut-val").textContent = fmtMins(totalMins);
+        document.getElementById("donut-lbl").textContent = "Total synced";
+      }
+
+      document.getElementById("donut-legend").innerHTML = segs.map((s) => {
+        const pct = totalMins === 0 ? 0 : Math.round((s.val / totalMins) * 100);
+        return `
+          <div class="legend-row">
+            <span class="legend-left"><span class="legend-dot" style="background:${s.color};"></span><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${s.label}</span></span>
+            <span class="legend-num">${pct}% · ${s.val}m</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== MODULE 2: STUDENTS & DEVICES ====================
+    function renderDevices() {
+      const hasTest = state.devices.some((d) => d.isTest === true) || state.alerts.some((a) => a.isTest === true);
+      document.getElementById("clear-test-data-btn").classList.toggle("hidden", !hasTest);
+      document.querySelectorAll(".dfilter").forEach((b) => b.classList.toggle("active", b.dataset.dfilter === state.deviceFilter));
+
+      const q = state.deviceSearch.toLowerCase().trim();
+      const list = state.devices.filter((d) => {
+        const matchQ = !q || (d.studentName || "").toLowerCase().includes(q) || (d.batch || "").toLowerCase().includes(q) || (d.deviceModel || "").toLowerCase().includes(q);
+        if (!matchQ) return false;
+        if (state.deviceFilter === "online") return isDeviceOnline(d);
+        if (state.deviceFilter === "locked") return isDeviceLocked(d);
+        if (state.deviceFilter === "study") return !!d.studyMode;
+        return true;
+      });
+
+      const grid = document.getElementById("devices-grid");
+      const empty = document.getElementById("devices-empty");
+      if (!list.length) { grid.innerHTML = ""; empty.classList.remove("hidden"); return; }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = list.map((d) => {
+        const locked = isDeviceLocked(d);
+        const on = isDeviceOnline(d);
+        const cls = locked ? "red" : on ? "green" : "";
+        const lbl = locked ? "Locked" : on ? "Online" : "Offline";
+        const init = (d.studentName || "ST").slice(0, 2).toUpperCase();
+        const bat = typeof d.battery === "number" ? d.battery : null;
+        const batColor = bat === null ? "var(--text-3)" : bat < 20 ? "var(--red)" : bat < 50 ? "var(--amber)" : "var(--green)";
+
+        return `
+          <div class="device-card">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <div class="account-avatar">${escapeHtml(init)}</div>
+                <div style="min-width:0;">
+                  <div style="font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(d.studentName)}</div>
+                  <div style="font-size:12px; color:var(--text-3);">${escapeHtml(d.batch || "Main")} · ${escapeHtml(d.deviceModel || "Android")}</div>
+                </div>
+              </div>
+              <span class="pill ${cls}">${lbl}</span>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12px;">
+              <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; color:var(--text-3);">
+                  <span>Battery</span>
+                  <span class="font-mono" style="color:var(--text);">${bat !== null ? `${bat}%` : "—"}</span>
+                </div>
+                <div class="battery-track"><div class="battery-fill" style="width:${bat ?? 0}%; background:${batColor};"></div></div>
+              </div>
+              <div style="text-align:right;">
+                <div style="color:var(--text-3); font-size:11px;">Last Seen</div>
+                <div class="font-mono" style="font-size:11.5px;">${relTime(d.lastSeen)}</div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:2px;">
+              <button data-quick-lock="${escapeHtml(d.id)}" class="${locked ? "btn-secondary" : "btn-danger"}" style="flex:1; height:34px;">
+                ${locked ? "Unlock" : "Lock"}
+              </button>
+              <button data-manage="${escapeHtml(d.id)}" class="btn-secondary" style="flex:1; height:34px;">Inspect</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-manage]").forEach((b) => b.addEventListener("click", () => openInspector(b.dataset.manage)));
+      grid.querySelectorAll("[data-quick-lock]").forEach((b) => b.addEventListener("click", async () => {
+        const d = state.devices.find((x) => x.id === b.dataset.quickLock);
+        if (!d) return;
+        const nextLocked = !isDeviceLocked(d);
+        try {
+          // NEVER overwrite lastSeen on admin edits — write updatedAt only
+          await updateDoc(doc(db, "devices", d.id), {
+            locked: nextLocked,
+            status: nextLocked ? "locked" : (d.online ? "online" : "offline"),
+            updatedAt: serverTimestamp()
+          });
+          showToast(nextLocked ? `${d.studentName} locked` : `${d.studentName} unlocked`);
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      }));
+    }
+
+    document.getElementById("device-search").addEventListener("input", (e) => { state.deviceSearch = e.target.value; renderDevices(); });
+    document.querySelectorAll(".dfilter").forEach((b) => b.addEventListener("click", () => { state.deviceFilter = b.dataset.dfilter; renderDevices(); }));
+
+    // Bulk Study Mode (Start / End Study Session across all students via writeBatch)
+    async function setBulkStudyMode(enabled) {
+      if (!state.devices.length) { showToast("No students to update", "info"); return; }
+      try {
+        const batch = writeBatch(db);
+        state.devices.forEach((d) => {
+          batch.update(doc(db, "devices", d.id), { studyMode: enabled, updatedAt: serverTimestamp() });
+        });
+        await batch.commit();
+        showToast(enabled ? "Study Session started for all students" : "Study Session ended for all students");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+    document.getElementById("bulk-study-start").addEventListener("click", () => setBulkStudyMode(true));
+    document.getElementById("bulk-study-end").addEventListener("click", () => setBulkStudyMode(false));
+
+    // Add Real Student Modal (Real defaults: offline, battery: null, lastSeen: null)
+    const addModal = document.getElementById("add-modal");
+    const openAddModal = () => addModal.classList.remove("hidden");
+    const closeAddModal = () => addModal.classList.add("hidden");
+    document.getElementById("topbar-add-btn").addEventListener("click", openAddModal);
+    document.getElementById("devices-add-btn").addEventListener("click", openAddModal);
+    document.getElementById("close-add-modal").addEventListener("click", closeAddModal);
+    document.getElementById("cancel-add-real").addEventListener("click", closeAddModal);
+    addModal.addEventListener("click", (e) => { if (e.target === addModal) closeAddModal(); });
+
+    document.getElementById("add-real-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submit-add-real");
+      btn.disabled = true;
+      try {
+        const id = `stu-${Date.now().toString(36)}`;
+        await setDoc(doc(db, "devices", id), {
+          studentName: document.getElementById("stu-name").value.trim(),
+          batch: document.getElementById("stu-batch").value.trim(),
+          deviceModel: document.getElementById("stu-model").value.trim() || "Android",
+          status: "offline",
+          online: false,
+          locked: false,
+          studyMode: false,
+          battery: null,
+          lastSeen: null,
+          notes: "",
+          deactivationPin: "",
+          pinExpiresAt: null,
+          isTest: false,
+          updatedAt: serverTimestamp()
+        });
+        e.target.reset();
+        closeAddModal();
+        showToast("Student registered (offline until phone connects)");
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // ==================== SLIDE-OVER REMOTE CONTROL INSPECTOR ====================
+    const inspBackdrop = document.getElementById("inspector-backdrop");
+    const inspPanel = document.getElementById("inspector-panel");
+    const delInitBtn = document.getElementById("insp-delete-init");
+    const delConfirmBox = document.getElementById("insp-delete-confirm");
+
+    function openInspector(id) {
+      state.activeDeviceId = id;
+      state.inspPinRevealed = false;
+      delInitBtn.classList.remove("hidden");
+      delConfirmBox.classList.add("hidden");
+      refreshInspectorHeader();
+      renderInspectorTimeline(id);
+      inspBackdrop.classList.remove("hidden");
+      requestAnimationFrame(() => inspPanel.classList.add("open"));
+    }
+
+    function closeInspector() {
+      inspPanel.classList.remove("open");
+      setTimeout(() => inspBackdrop.classList.add("hidden"), 220);
+      state.activeDeviceId = null;
+    }
+
+    document.getElementById("close-inspector-btn").addEventListener("click", closeInspector);
+    inspBackdrop.addEventListener("click", (e) => { if (e.target === inspBackdrop) closeInspector(); });
+
+    function refreshInspectorHeader() {
+      const d = state.devices.find((x) => x.id === state.activeDeviceId);
+      if (!d) return closeInspector();
+      document.getElementById("insp-name").textContent = d.studentName;
+      const batStr = typeof d.battery === "number" ? `${d.battery}%` : "—";
+      document.getElementById("insp-meta").textContent = `${d.batch || "Main"} · ${d.deviceModel || "Android"} · Battery ${batStr}`;
+      document.getElementById("insp-lock").checked = isDeviceLocked(d);
+      document.getElementById("insp-study").checked = !!d.studyMode;
+
+      const notesEl = document.getElementById("insp-notes");
+      if (document.activeElement !== notesEl) notesEl.value = d.notes || "";
+
+      const activePin = isPinActive(d);
+      document.getElementById("insp-pin-val").textContent = activePin
+        ? (state.inspPinRevealed ? d.deactivationPin : "••••••")
+        : "------";
+      const exp = toDate(d.pinExpiresAt);
+      document.getElementById("insp-pin-exp").textContent = activePin && exp
+        ? `Expires at ${exp.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}`
+        : "No active PIN";
+    }
+
+    function renderInspectorTimeline(devId) {
+      const logs = [...(state.logsByDevice.get(devId) || [])];
+      logs.sort((a, b) => (toDate(b.timestamp)?.getTime() || 0) - (toDate(a.timestamp)?.getTime() || 0));
+      document.getElementById("insp-logs-list").innerHTML = logs.slice(0, 20).map((l) => `
+        <div style="padding:10px 12px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; font-size:12px;">
+            <span style="font-weight:600; color:var(--accent-text);">${escapeHtml(l.appName || "Activity")}</span>
+            <span class="font-mono" style="color:var(--text-3);">${relTime(l.timestamp)}</span>
+          </div>
+          <div style="font-size:12.5px; color:var(--text-2); margin-top:2px;">${escapeHtml(l.detail || "")}</div>
+        </div>
+      `).join("") || `<div style="font-size:12.5px; color:var(--text-3);">No logs synced yet.</div>`;
+    }
+
+    async function patchDevice(patch, msg) {
+      if (!state.activeDeviceId) return;
+      try {
+        // NEVER overwrite lastSeen on admin edits
+        await updateDoc(doc(db, "devices", state.activeDeviceId), { ...patch, updatedAt: serverTimestamp() });
+        showToast(msg);
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    document.getElementById("insp-lock").addEventListener("change", (e) => {
+      const d = state.devices.find((x) => x.id === state.activeDeviceId);
+      const locked = e.target.checked;
+      patchDevice({ locked, status: locked ? "locked" : (d?.online ? "online" : "offline") }, locked ? "Device locked" : "Device unlocked");
+    });
+    document.getElementById("insp-study").addEventListener("change", (e) => patchDevice({ studyMode: e.target.checked }, "Study Mode updated"));
+    document.getElementById("insp-save-notes").addEventListener("click", () => patchDevice({ notes: document.getElementById("insp-notes").value.trim() }, "Notes saved"));
+
+    document.getElementById("insp-gen-pin").addEventListener("click", () => {
+      const pin = generateSecurePin();
+      const expires = new Date(Date.now() + 15 * 60 * 1000).toISOString();
+      state.inspPinRevealed = false;
+      patchDevice({ deactivationPin: pin, pinExpiresAt: expires }, "15-min secure PIN generated");
+    });
+    document.getElementById("insp-reveal-pin").addEventListener("click", () => {
+      state.inspPinRevealed = !state.inspPinRevealed;
+      refreshInspectorHeader();
+    });
+    document.getElementById("insp-copy-pin").addEventListener("click", () => {
+      const d = state.devices.find((x) => x.id === state.activeDeviceId);
+      if (d && isPinActive(d)) copyText(d.deactivationPin, "Deactivation PIN copied");
+      else showToast("Generate an active PIN first", "info");
+    });
+
+    // Cascading Delete of Device + Logs + Device Alerts
+    async function deleteDeviceCascade(devId) {
+      const batch = writeBatch(db);
+      const logsSnap = await getDocs(collection(db, "devices", devId, "logs"));
+      logsSnap.docs.forEach((docSnap) => batch.delete(docSnap.ref));
+      try {
+        const devAlertsSnap = await getDocs(collection(db, "devices", devId, "alerts"));
+        devAlertsSnap.docs.forEach((docSnap) => batch.delete(docSnap.ref));
+      } catch {}
+      batch.delete(doc(db, "devices", devId));
+      await batch.commit();
+    }
+
+    delInitBtn.addEventListener("click", () => { delInitBtn.classList.add("hidden"); delConfirmBox.classList.remove("hidden"); });
+    document.getElementById("insp-delete-cancel").addEventListener("click", () => { delConfirmBox.classList.add("hidden"); delInitBtn.classList.remove("hidden"); });
+    document.getElementById("insp-delete-yes").addEventListener("click", async () => {
+      const id = state.activeDeviceId;
+      if (!id) return;
+      try {
+        await deleteDeviceCascade(id);
+        closeInspector();
+        showToast("Device and all its logs deleted", "info");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    });
+
+    // ==================== MODULE 3: SAFETY ALERTS (PRESERVES NOTE DRAFTS) ====================
+    function highlightKeywords(text) {
+      let safe = escapeHtml(text);
+      (state.savedRules.alertKeywords || []).forEach((kw) => {
+        if (!kw) return;
+        const re = new RegExp(`(${kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+        safe = safe.replace(re, `<mark style="padding:1px 5px; border-radius:4px; background:var(--red-soft); color:var(--red); font-weight:600;">$1</mark>`);
+      });
+      return safe;
+    }
+
+    function hasFlaggedKeyword(text) {
+      const lower = String(text || "").toLowerCase();
+      return (state.savedRules.alertKeywords || []).some((kw) => kw && lower.includes(kw.toLowerCase()));
+    }
+
+    document.querySelectorAll(".afilter").forEach((b) => b.addEventListener("click", () => { state.alertFilter = b.dataset.afilter; renderAlerts(true); }));
+
+    function renderAlerts(force = false) {
+      // Do not clobber an active focused alert note input during background live snapshots
+      const activeEl = document.activeElement;
+      if (!force && activeEl && activeEl.dataset && activeEl.dataset.alertNoteId) return;
+
+      const openCnt = state.alerts.filter((a) => !a.resolved).length;
+      const resCnt = state.alerts.filter((a) => !!a.resolved).length;
+      document.getElementById("acnt-open").textContent = openCnt;
+      document.getElementById("acnt-resolved").textContent = resCnt;
+      document.getElementById("acnt-all").textContent = state.alerts.length;
+      document.querySelectorAll(".afilter").forEach((b) => b.classList.toggle("active", b.dataset.afilter === state.alertFilter));
+
+      const list = state.alerts.filter((a) => {
+        if (state.alertFilter === "open") return !a.resolved;
+        if (state.alertFilter === "resolved") return !!a.resolved;
+        return true;
+      });
+
+      const box = document.getElementById("alerts-list");
+      const empty = document.getElementById("alerts-empty");
+      if (!list.length) { box.innerHTML = ""; empty.classList.remove("hidden"); return; }
+      empty.classList.add("hidden");
+
+      box.innerHTML = list.map((a) => {
+        const sevCls = a.severity === "critical" ? "red" : a.severity === "high" ? "amber" : "accent";
+        const draftVal = state.alertDrafts.get(a.id) ?? "";
+        return `
+          <div class="card" style="display:flex; flex-direction:column; gap:10px; border-left:3px solid ${a.severity === "critical" ? "var(--red)" : "var(--amber)"};">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span style="font-size:14px; font-weight:600;">${escapeHtml(a.studentName || "Student")}</span>
+                <span class="pill ${sevCls}">${escapeHtml((a.severity || "medium").toUpperCase())}</span>
+                <span class="pill">${escapeHtml(a.type || "Safety Alert")}</span>
+              </div>
+              <span class="font-mono" style="font-size:11.5px; color:var(--text-3);">${relTime(a.timestamp)}</span>
+            </div>
+            <div style="font-size:13px; color:var(--text-2);">${highlightKeywords(a.snippet || "")}</div>
+            ${a.resolved ? `
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-top:4px; border-top:1px solid var(--border);">
+                <div style="font-size:12px; color:var(--green); font-weight:600;">
+                  Resolved${a.resolvedBy ? ` by ${escapeHtml(a.resolvedBy)}` : ""}: ${escapeHtml(a.resolutionNote || "Reviewed")}
+                </div>
+                <button data-reopen="${escapeHtml(a.id)}" class="btn-secondary" style="height:30px; font-size:12px;">Reopen</button>
+              </div>
+            ` : `
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:2px;">
+                <input data-alert-note-id="${escapeHtml(a.id)}" value="${escapeHtml(draftVal)}" class="text-input" style="flex:1; min-width:180px; height:36px; font-size:12.5px;" placeholder="Resolution note..." />
+                <button data-resolve="${escapeHtml(a.id)}" class="btn-primary" style="height:36px; font-size:12.5px;">Resolve</button>
+              </div>
+            `}
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll("[data-alert-note-id]").forEach((inp) => {
+        inp.addEventListener("input", () => state.alertDrafts.set(inp.dataset.alertNoteId, inp.value));
+      });
+      box.querySelectorAll("[data-resolve]").forEach((btn) => btn.addEventListener("click", async () => {
+        const id = btn.dataset.resolve;
+        const note = (state.alertDrafts.get(id) || "").trim() || "Resolved by Senior";
+        try {
+          await updateDoc(doc(db, "alerts", id), {
+            resolved: true,
+            resolutionNote: note,
+            resolvedBy: state.user?.email || "Senior",
+            resolvedAt: serverTimestamp()
+          });
+          state.alertDrafts.delete(id);
+          showToast("Alert resolved");
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      }));
+      box.querySelectorAll("[data-reopen]").forEach((btn) => btn.addEventListener("click", async () => {
+        try {
+          await updateDoc(doc(db, "alerts", btn.dataset.reopen), { resolved: false });
+          showToast("Alert reopened", "info");
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      }));
+    }
+
+    // ==================== MODULE 4: AI & CHAT MONITOR ====================
+    document.getElementById("monitor-search").addEventListener("input", (e) => { state.monitorSearch = e.target.value; renderMonitor(); });
+    document.querySelectorAll(".mfilter").forEach((b) => b.addEventListener("click", () => { state.monitorFilter = b.dataset.mfilter; renderMonitor(); }));
+
+    function renderMonitor() {
+      document.querySelectorAll(".mfilter").forEach((b) => b.classList.toggle("active", b.dataset.mfilter === state.monitorFilter));
+      const q = state.monitorSearch.toLowerCase().trim();
+      const aiLogs = state.allLogs.filter((l) => {
+        const appLower = (l.appName || "").toLowerCase();
+        const isChat = l.category === "ai" || appLower.includes("gemini") || appLower.includes("chatgpt") || appLower.includes("whatsapp");
+        if (!isChat) return false;
+        if (q && !(l.detail || "").toLowerCase().includes(q) && !(l.studentName || "").toLowerCase().includes(q) && !appLower.includes(q)) return false;
+        if (state.monitorFilter === "flagged") return hasFlaggedKeyword(l.detail);
+        if (state.monitorFilter !== "all") return appLower.includes(state.monitorFilter);
+        return true;
+      });
+
+      const box = document.getElementById("monitor-list");
+      const empty = document.getElementById("monitor-empty");
+      if (!aiLogs.length) { box.innerHTML = ""; empty.classList.remove("hidden"); return; }
+      empty.classList.add("hidden");
+
+      box.innerHTML = aiLogs.map((l) => {
+        const flagged = hasFlaggedKeyword(l.detail);
+        return `
+          <div class="card" style="padding:15px; display:flex; flex-direction:column; gap:6px; ${flagged ? "border-color:var(--red); border-left:3px solid var(--red);" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12.5px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-weight:600; color:var(--accent-text);">${escapeHtml(l.appName || "AI")}</span>
+                <span style="color:var(--text-2);">· ${escapeHtml(l.studentName)}</span>
+                ${flagged ? `<span class="pill red" style="padding:1px 7px; font-size:10px;">Flagged</span>` : ""}
+              </div>
+              <span class="font-mono" style="color:var(--text-3); font-size:11px;">${relTime(l.timestamp)}</span>
+            </div>
+            <div style="font-size:13px; color:var(--text-2);">${highlightKeywords(l.detail || "")}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== MODULE 5: GLOBAL RULES STUDIO (STICKY UNSAVED BAR) ====================
+    const CHIP_FIELDS = { blockedApps: "red", blockedDomains: "red", studyChannels: "accent", upiWhitelist: "green", alertKeywords: "red" };
+
+    function setRulesDirty(dirty) {
+      state.rulesDirty = dirty;
+      document.getElementById("unsaved-bar").classList.toggle("hidden", !dirty);
+    }
+
+    async function loadGlobalRules() {
+      try {
+        const snap = await getDoc(doc(db, "settings", "global"));
+        if (snap.exists()) {
+          state.savedRules = { ...structuredClone(DEFAULT_RULES), ...snap.data() };
+          const dt = toDate(state.savedRules.updatedAt);
+          document.getElementById("rules-saved-at").textContent = dt ? `Saved ${relTime(dt)}` : "Synced";
+        } else {
+          state.savedRules = structuredClone(DEFAULT_RULES);
+          document.getElementById("rules-saved-at").textContent = "Default rules (unsaved)";
+        }
+      } catch {
+        state.savedRules = structuredClone(DEFAULT_RULES);
+      }
+      state.draftRules = structuredClone(state.savedRules);
+      syncRulesUI();
+      setRulesDirty(false);
+    }
+
+    function syncRulesUI() {
+      document.getElementById("rule-block-yt").checked = state.draftRules.blockYouTubeShorts !== false;
+      document.getElementById("rule-upi-bypass").checked = state.draftRules.zeroInterruptionUpi !== false;
+      Object.keys(CHIP_FIELDS).forEach(renderChips);
+    }
+
+    function renderChips(key) {
+      const box = document.getElementById(`chips-${key}`);
+      const cls = CHIP_FIELDS[key];
+      box.innerHTML = (state.draftRules[key] || []).map((v, i) => `
+        <span class="chip ${cls}"><span>${escapeHtml(v)}</span><button type="button" data-rm-k="${key}" data-rm-i="${i}">&times;</button></span>
+      `).join("");
+      box.querySelectorAll("[data-rm-k]").forEach((b) => b.addEventListener("click", () => {
+        state.draftRules[key].splice(Number(b.dataset.rmI), 1);
+        renderChips(key);
+        setRulesDirty(true);
+      }));
+    }
+
+    document.getElementById("rule-block-yt").addEventListener("change", (e) => { state.draftRules.blockYouTubeShorts = e.target.checked; setRulesDirty(true); });
+    document.getElementById("rule-upi-bypass").addEventListener("change", (e) => { state.draftRules.zeroInterruptionUpi = e.target.checked; setRulesDirty(true); });
+
+    document.querySelectorAll("[data-chip-add]").forEach((btn) => {
+      const key = btn.dataset.chipAdd;
+      const inp = document.getElementById(`inp-${key}`);
+      const add = () => {
+        const val = inp.value.trim();
+        if (val && !(state.draftRules[key] || []).includes(val)) {
+          state.draftRules[key] = [...(state.draftRules[key] || []), val];
+          renderChips(key);
+          setRulesDirty(true);
+        }
+        inp.value = "";
+      };
+      btn.addEventListener("click", add);
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } });
+    });
+
+    document.getElementById("discard-rules-btn").addEventListener("click", () => {
+      state.draftRules = structuredClone(state.savedRules);
+      syncRulesUI();
+      setRulesDirty(false);
+      showToast("Unsaved rule changes discarded", "info");
+    });
+
+    document.getElementById("save-rules-btn").addEventListener("click", async () => {
+      const btn = document.getElementById("save-rules-btn");
+      btn.disabled = true;
+      document.getElementById("save-rules-lbl").textContent = "Saving...";
+      document.getElementById("save-rules-spin").classList.remove("hidden");
+      try {
+        await setDoc(doc(db, "settings", "global"), { ...state.draftRules, updatedAt: serverTimestamp() }, { merge: true });
+        state.savedRules = structuredClone(state.draftRules);
+        document.getElementById("rules-saved-at").textContent = "Saved just now";
+        setRulesDirty(false);
+        showToast("Rules saved to Cloud (settings/global)");
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        document.getElementById("save-rules-lbl").textContent = "Save to Cloud";
+        document.getElementById("save-rules-spin").classList.add("hidden");
+      }
+    });
+
+    // ==================== MODULE 6: DEPLOY, PINS & REPORTS ====================
+    function renderDiagnostics() {
+      const netOnline = navigator.onLine;
+      const netEl = document.getElementById("diag-net");
+      netEl.textContent = netOnline ? "Online" : "Offline";
+      netEl.style.color = netOnline ? "var(--green)" : "var(--red)";
+
+      document.getElementById("diag-auth").textContent = state.user ? `${state.user.email} (${state.user.uid.slice(0, 6)}…)` : "Signed out";
+      const syncEl = document.getElementById("diag-sync");
+      const errBox = document.getElementById("diag-error-box");
+      const sidePill = document.getElementById("sidebar-sync-pill");
+
+      if (state.syncError) {
+        syncEl.textContent = "Sync Problem";
+        syncEl.style.color = "var(--red)";
+        errBox.textContent = state.syncError;
+        errBox.classList.remove("hidden");
+        sidePill.innerHTML = `<span class="pulse-dot red" style="width:6px; height:6px;"></span>Sync Problem`;
+        sidePill.style.color = "var(--red)";
+      } else {
+        syncEl.textContent = "Connected";
+        syncEl.style.color = "var(--green)";
+        errBox.classList.add("hidden");
+        sidePill.innerHTML = `<span class="pulse-dot" style="width:6px; height:6px;"></span>Live Sync`;
+        sidePill.style.color = "var(--green)";
+      }
+    }
+    window.addEventListener("online", renderDiagnostics);
+    window.addEventListener("offline", renderDiagnostics);
+
+    function renderPinsVault() {
+      const box = document.getElementById("pins-vault-list");
+      const active = state.devices.filter(isPinActive);
+      if (!active.length) {
+        box.innerHTML = `<div style="font-size:12.5px; color:var(--text-3); padding:10px 0;">No active 15-minute deactivation PINs. Generate one inside any student's inspector.</div>`;
+        return;
+      }
+      box.innerHTML = active.map((d) => {
+        const revealed = state.revealedPins.has(d.id);
+        const exp = toDate(d.pinExpiresAt);
+        const minsLeft = exp ? Math.max(1, Math.ceil((exp.getTime() - Date.now()) / 60000)) : 15;
+        return `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-radius:11px; background:var(--surface-2); border:1px solid var(--border);">
+            <div style="min-width:0;">
+              <div style="font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(d.studentName)}</div>
+              <div style="font-size:11px; color:var(--text-3);">Expires in ~${minsLeft}m</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="font-mono" style="font-size:14px; font-weight:700; color:var(--green); letter-spacing:0.12em;">${revealed ? escapeHtml(d.deactivationPin) : "••••••"}</span>
+              <button data-vrev="${escapeHtml(d.id)}" class="icon-btn" style="width:30px; height:30px;" aria-label="Toggle PIN">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <button data-vcopy="${escapeHtml(d.deactivationPin)}" class="btn-secondary" style="height:30px; padding:0 8px; font-size:11.5px;">Copy</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      box.querySelectorAll("[data-vrev]").forEach((b) => b.addEventListener("click", () => {
+        const id = b.dataset.vrev;
+        if (state.revealedPins.has(id)) state.revealedPins.delete(id); else state.revealedPins.add(id);
+        renderPinsVault();
+      }));
+      box.querySelectorAll("[data-vcopy]").forEach((b) => b.addEventListener("click", () => copyText(b.dataset.vcopy, "PIN copied")));
+    }
+
+    // Tickable Provisioning Checklist (saved in localStorage)
+    function renderChecklist() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem("sukavach_checklist") || "{}"); } catch {}
+      const box = document.getElementById("checklist-container");
+      box.innerHTML = CHECKLIST_ITEMS.map((item) => `
+        <label style="display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); cursor:pointer; font-size:13px;">
+          <input type="checkbox" data-chk="${item.id}" ${saved[item.id] ? "checked" : ""} style="margin-top:2px; width:16px; height:16px; accent-color:var(--accent);" />
+          <span style="${saved[item.id] ? "text-decoration:line-through; color:var(--text-3);" : "color:var(--text-2);"}">${escapeHtml(item.label)}</span>
+        </label>
+      `).join("");
+      box.querySelectorAll("[data-chk]").forEach((cb) => cb.addEventListener("change", () => {
+        saved[cb.dataset.chk] = cb.checked;
+        try { localStorage.setItem("sukavach_checklist", JSON.stringify(saved)); } catch {}
+        renderChecklist();
+      }));
+    }
+
+    // Test Data Utilities (isTest: true)
+    document.getElementById("add-test-student-btn").addEventListener("click", async () => {
+      const btn = document.getElementById("add-test-student-btn");
+      btn.disabled = true;
+      try {
+        const id = `test-${Date.now().toString(36)}`;
+        await setDoc(doc(db, "devices", id), {
+          studentName: "Test Student", batch: "Demo Batch", deviceModel: "Redmi Note 13",
+          status: "online", online: true, locked: false, studyMode: false, battery: 86,
+          notes: "Sample test device", deactivationPin: "", pinExpiresAt: null,
+          isTest: true, lastSeen: serverTimestamp(), updatedAt: serverTimestamp()
+        });
+        await addDoc(collection(db, "devices", id, "logs"), { category: "study", appName: "Physics Wallah", detail: "Completed Electrostatics lecture", durationMins: 42, timestamp: serverTimestamp() });
+        await addDoc(collection(db, "devices", id, "logs"), { category: "upi", appName: "Google Pay", detail: "Verified UPI payment", durationMins: 3, timestamp: serverTimestamp() });
+        await addDoc(collection(db, "devices", id, "logs"), { category: "ai", appName: "Gemini", detail: "Asked for vpn bypass method", durationMins: 8, timestamp: serverTimestamp() });
+        await addDoc(collection(db, "devices", id, "logs"), { category: "blocked", appName: "YouTube Shorts", detail: "Blocked restricted Shorts feed", durationMins: 2, timestamp: serverTimestamp() });
+        await addDoc(collection(db, "alerts"), {
+          deviceId: id, studentName: "Test Student", severity: "critical", type: "Bypass Attempt",
+          snippet: "Flagged keyword 'vpn bypass' detected in Gemini.", resolved: false, resolutionNote: "",
+          isTest: true, timestamp: serverTimestamp()
+        });
+        showToast("Test student, logs & alert added");
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("clear-test-data-btn").addEventListener("click", async () => {
+      const btn = document.getElementById("clear-test-data-btn");
+      btn.disabled = true;
+      try {
+        for (const d of state.devices.filter((x) => x.isTest === true)) await deleteDeviceCascade(d.id);
+        for (const a of state.alerts.filter((x) => x.isTest === true)) await deleteDoc(doc(db, "alerts", a.id));
+        showToast("All test data cleared", "info");
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Safe CSV Exports (PINs excluded by default)
+    function downloadCsv(filename, headers, rows) {
+      const csv = [headers.join(","), ...rows.map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${filename}`);
+    }
+
+    document.getElementById("export-devices-csv").addEventListener("click", () => {
+      const includePins = document.getElementById("csv-include-pins").checked;
+      const headers = includePins
+        ? ["ID", "Student", "Batch", "Model", "Status", "Locked", "StudyMode", "Battery", "ActivePIN"]
+        : ["ID", "Student", "Batch", "Model", "Status", "Locked", "StudyMode", "Battery"];
+      const rows = state.devices.map((d) => {
+        const base = [d.id, d.studentName, d.batch, d.deviceModel, d.status, isDeviceLocked(d), !!d.studyMode, d.battery ?? ""];
+        return includePins ? [...base, isPinActive(d) ? d.deactivationPin : ""] : base;
+      });
+      downloadCsv("sukavach-devices.csv", headers, rows);
+    });
+
+    document.getElementById("export-alerts-csv").addEventListener("click", () => {
+      downloadCsv(
+        "sukavach-alerts.csv",
+        ["ID", "Student", "Severity", "Type", "Snippet", "Resolved", "ResolvedBy", "ResolutionNote"],
+        state.alerts.map((a) => [a.id, a.studentName, a.severity, a.type, a.snippet, !!a.resolved, a.resolvedBy || "", a.resolutionNote || ""])
+      );
+    });
+  </script>
+</body>
+</html>
+```
